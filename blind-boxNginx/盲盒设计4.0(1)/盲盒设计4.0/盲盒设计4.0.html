@@ -1,0 +1,3355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>华师盲盒 - 校园闲置物品交换平台</title>
+    <link rel="stylesheet" href="styles4.0.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="images/华师盲盒logo.png" alt="华师盲盒Logo" class="logo-image">
+            <h1>华师盲盒</h1>
+        </div>
+        <p class="slogan">让闲置物品流动起来，创造校园共享新生态</p>
+    </header>
+    
+    <nav>
+        <div class="nav-container">
+            <ul class="nav-links">
+                <li><a href="#" onclick="openTab(event, 'tab-home')">首页</a></li>
+                <li><a href="#" onclick="scrollToSection('smart-publish')">智能发布</a></li>
+                <li><a href="#" onclick="scrollToSection('blind-box-matching')">盲盒匹配</a></li>
+                <li><a href="#" onclick="scrollToSection('handover-map')">交接地图</a></li>
+                <li><a href="#" onclick="openTab(event, 'tab-community')">社区讨论</a></li>
+                <li><a href="#" onclick="openTab(event, 'tab-user')">个人中心</a></li>
+                <li><a href="#" onclick="openTab(event, 'tab-rewards')">积分商城</a></li>
+            </ul>
+            <div class="nav-search">
+                <input type="text" placeholder="搜索物品或用户..." id="global-search">
+                <button class="search-btn" onclick="handleGlobalSearch()">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/>
+                  </svg>
+                </button>
+            </div>
+            <div class="user-actions">
+                <a href="#" id="login-btn" onclick="showLoginModal()">登录</a>
+                <a href="#" id="register-btn" onclick="showRegisterModal()">注册</a>
+                <a href="#" id="user-center-btn" style="display: none;" onclick="openTab(event, 'tab-user')">个人中心</a>
+                <a href="#" id="logout-btn" style="display: none;" onclick="logoutUser()">退出登录</a>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <section class="hero">
+            <h2>校园闲置物品的第二次生命</h2>
+            <p>通过AI智能匹配和盲盒式交换机制，让闲置物品找到最需要它的人，减少浪费，保护环境，创造价值。</p>
+            <a href="#" class="btn" onclick="checkLoginAndNavigate('publish-item')">立即发布物品</a>
+        </section>
+        
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab(event, 'tab-home')">平台首页</button>
+            <button class="tab-btn" onclick="openTab(event, 'tab-admin')">管理系统</button>
+            <button class="tab-btn" onclick="openTab(event, 'tab-user')">用户中心</button>
+            <button class="tab-btn" onclick="openTab(event, 'tab-community')">社区讨论</button>
+            <button class="tab-btn" onclick="openTab(event, 'tab-rewards')">积分商城</button>
+        </div>
+        
+        <div id="tab-home" class="tab-content active">
+            <section class="features">
+                <div class="feature-card" id="smart-publish">
+                    <div class="feature-icon">📸</div>
+                    <h3>智能发布台</h3>
+                    <p>只需拍照上传，AI自动生成描述标签，分类归纳，让发布变得简单高效。</p>
+                    <a href="#" class="btn" onclick="checkLoginAndNavigate('publish-item')">立即发布</a>
+                </div>
+                
+                <div class="feature-card" id="blind-box-matching">
+                    <div class="feature-icon">🎁</div>
+                    <h3>盲盒匹配池</h3>
+                    <p>根据专业匹配度和随机因子，为您推荐最合适的交换对象，带来惊喜体验。</p>
+                    <a href="#" class="btn" onclick="checkLoginAndNavigate('matching-pool')">查看匹配</a>
+                </div>
+                
+                <div class="feature-card" id="handover-map">
+                    <div class="feature-icon">🗺️</div>
+                    <h3>地图交接站</h3>
+                    <p>校园内10个安全交接点，预约后生成专属取货码，方便快捷又安全。</p>
+                    <a href="#" class="btn" onclick="showMapModal()">查看地图</a>
+                </div>
+            </section>
+            
+            <section class="stats">
+                <div class="stats-container">
+                    <div class="stat-item">
+                        <div class="stat-number">5,280+</div>
+                        <div class="stat-label">已交换物品</div>
+                    </div>
+                    
+                    <div class="stat-item">
+                        <div class="stat-number">3,150+</div>
+                        <div class="stat-label">活跃用户</div>
+                    </div>
+                    
+                    <div class="stat-item">
+                        <div class="stat-number">62%</div>
+                        <div class="stat-label">教材回收率</div>
+                    </div>
+                    
+                    <div class="stat-item">
+                        <div class="stat-number">12吨</div>
+                        <div class="stat-label">减少碳排放</div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="how-it-works">
+                <h2>如何使用华师盲盒</h2>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h3>拍照上传</h3>
+                        <p>拍摄闲置物品照片，AI自动识别并生成描述标签，标注完好度等级。</p>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h3>等待匹配</h3>
+                        <p>系统根据专业相关度和随机因素，为您推荐3个最佳匹配对象。</p>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h3>确认交换</h3>
+                        <p>选择心仪的交换对象，双方确认后选择校园内交接点进行物品交换。</p>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <h3>获得积分</h3>
+                        <p>完成交换后获得环保积分，提升排名，解锁更多特权和奖励。</p>
+                    </div>
+                </div>
+            </section>
+            <section class="graduation-special">
+                <h2>毕业生特别计划</h2>
+                <p class="graduation-intro">即将毕业？让华师盲盒帮您便捷处理闲置物品，减轻搬家负担，传递价值给学弟学妹！</p>
+                
+                <div class="graduation-banner">
+                    <div class="graduation-season-tag">毕业季特供</div>
+                    <div class="graduation-banner-content">
+                        <h3>告别华师，告别负担，不告别情谊</h3>
+                        <p>毕业季期间（5月-7月）开放特别通道，提供一站式闲置物品处理解决方案</p>
+                        <a href="#" class="btn" onclick="activateGraduationPlan()">立即启用毕业计划</a>
+                    </div>
+                    <div class="graduation-banner-image">🎓</div>
+                </div>
+                
+                <div class="graduation-features">
+                    <div class="graduation-feature-card">
+                        <div class="feature-icon">📦</div>
+                        <h3>批量处理系统</h3>
+                        <p>一键上传多件物品，AI自动分类定价，快速处理大量闲置物品，省时高效。</p>
+                        <ul class="feature-list">
+                            <li>物品批量拍照上传</li>
+                            <li>智能分类与定价</li>
+                            <li>一键发布全部物品</li>
+                        </ul>
+                        <a href="#" class="btn" onclick="checkLoginAndNavigate('batch-upload')">批量上传</a>
+                    </div>
+                    
+                    <div class="graduation-feature-card">
+                        <div class="feature-icon">🚚</div>
+                        <h3>行李寄存转运</h3>
+                        <p>与校内快递点、物流公司合作，提供特惠寄存与行李转运服务，解决异地难题。</p>
+                        <ul class="feature-list">
+                            <li>校内临时寄存（1-30天）</li>
+                            <li>全国物流优惠转运</li>
+                            <li>纸箱包装材料免费提供</li>
+                        </ul>
+                        <a href="#" class="btn" onclick="checkLoginAndNavigate('luggage-service')">查看服务</a>
+                    </div>
+                    
+                    <div class="graduation-feature-card">
+                        <div class="feature-icon">🤝</div>
+                        <h3>"留给学弟学妹"计划</h3>
+                        <p>定向捐赠给下一届学生，附上您的祝福与建议，传递温暖与经验。</p>
+                        <ul class="feature-list">
+                            <li>指定专业/年级定向捐赠</li>
+                            <li>附带学长学姐寄语</li>
+                            <li>获得额外环保积分奖励</li>
+                        </ul>
+                        <a href="#" class="btn" onclick="checkLoginAndNavigate('donation-program')">开始捐赠</a>
+                    </div>
+                </div>
+                
+                <div class="graduation-testimonials">
+                    <h3>毕业生们的反馈</h3>
+                    <div class="testimonial-container">
+                        <div class="testimonial">
+                            <div class="testimonial-content">
+                                <p>"批量处理系统让我一天内就处理完了所有闲置物品，比起挨个发布节省了大量时间！"</p>
+                            </div>
+                            <div class="testimonial-author">
+                                <img src="https://cdn.pixabay.com/photo/2016/03/31/19/58/avatar-1295429_960_720.png" alt="用户头像" class="author-avatar">
+                                <div>
+                                    <div class="author-name">王同学</div>
+                                    <div class="author-info">计算机学院 2025届</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="testimonial">
+                            <div class="testimonial-content">
+                                <p>"把教材和笔记定向捐给学弟学妹，收到感谢信息时特别有成就感，值得推荐！"</p>
+                            </div>
+                            <div class="testimonial-author">
+                                <img src="https://cdn.pixabay.com/photo/2016/03/31/20/27/avatar-1295773_960_720.png" alt="用户头像" class="author-avatar">
+                                <div>
+                                    <div class="author-name">张同学</div>
+                                    <div class="author-info">心理学院 2024届</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="graduation-timeline">
+                    <h3>毕业处理时间表</h3>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-date">5月初</div>
+                            <div class="timeline-content">
+                                <h4>启动毕业计划</h4>
+                                <p>开始整理并上传闲置物品</p>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-date">5月中旬</div>
+                            <div class="timeline-content">
+                                <h4>匹配与交易</h4>
+                                <p>物品匹配与交易高峰期</p>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-date">6月初</div>
+                            <div class="timeline-content">
+                                <h4>寄存与转运</h4>
+                                <p>办理行李寄存与转运服务</p>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-date">6月底</div>
+                            <div class="timeline-content">
+                                <h4>完成交接</h4>
+                                <p>领取环保证书与积分奖励</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="quality-assurance">
+                <h2>物品质量保证机制</h2>
+                <p class="quality-intro">我们致力于保障每一笔交易的公平与透明，让您安心交换与获取物品</p>
+                
+                <div class="quality-features">
+                    <div class="quality-feature-card">
+                        <div class="quality-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M8 1a2 2 0 0 1 2 2v4H6V3a2 2 0 0 1 2-2zm3 6V3a3 3 0 0 0-6 0v4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/>
+                            </svg>
+                        </div>
+                        <h3>第三方验证</h3>
+                        <p>对于价值超过100元的物品，我们提供第三方验证服务，保障物品描述与实际状况相符。</p>
+                        
+                        <div class="verification-process">
+                            <div class="process-step">
+                                <div class="step-number">1</div>
+                                <div class="step-text">卖家申请验证</div>
+                            </div>
+                            <div class="process-arrow">→</div>
+                            <div class="process-step">
+                                <div class="step-number">2</div>
+                                <div class="step-text">提交物品至验证点</div>
+                            </div>
+                            <div class="process-arrow">→</div>
+                            <div class="process-step">
+                                <div class="step-number">3</div>
+                                <div class="step-text">获得验证标签</div>
+                            </div>
+                        </div>
+                        
+                        <div class="verification-tags">
+                            <div class="tag gold">
+                                <span class="tag-icon">✓</span>
+                                <span class="tag-text">金牌验证</span>
+                            </div>
+                            <div class="tag silver">
+                                <span class="tag-icon">✓</span>
+                                <span class="tag-text">银牌验证</span>
+                            </div>
+                            <div class="tag bronze">
+                                <span class="tag-icon">✓</span>
+                                <span class="tag-text">铜牌验证</span>
+                            </div>
+                        </div>
+                        
+                        <a href="#" class="btn" id="verification-btn" onclick="showVerificationModal()">申请验证</a>
+                    </div>
+                    
+                    <div class="quality-feature-card">
+                        <div class="quality-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M7 7V1.414a1 1 0 0 1 2 0V2h5a1 1 0 0 1 .8.4l.975 1.3a.5.5 0 0 1 0 .6L14.8 5.6a1 1 0 0 1-.8.4H9v10H7v-5H2a1 1 0 0 1-.8-.4L.225 9.3a.5.5 0 0 1 0-.6L1.2 7.4A1 1 0 0 1 2 7h5zm1 3V8H2l-.75 1L2 10h6zm0-5h6l.75-1L14 3H8v2z"/>
+                            </svg>
+                        </div>
+                        <h3>争议解决机制</h3>
+                        <p>如对物品完好度产生争议，我们提供公正的第三方仲裁服务，保障交易双方权益。</p>
+                        
+                        <div class="dispute-timeline">
+                            <div class="dispute-step">
+                                <div class="dispute-dot"></div>
+                                <div class="dispute-content">
+                                    <h4>提出申诉</h4>
+                                    <p>收到物品后48小时内可提出完好度争议</p>
+                                </div>
+                            </div>
+                            
+                            <div class="dispute-step">
+                                <div class="dispute-dot"></div>
+                                <div class="dispute-content">
+                                    <h4>证据提交</h4>
+                                    <p>双方提交物品状态证据（照片/视频）</p>
+                                </div>
+                            </div>
+                            
+                            <div class="dispute-step">
+                                <div class="dispute-dot"></div>
+                                <div class="dispute-content">
+                                    <h4>专员评估</h4>
+                                    <p>专业评估员进行审核并给出完好度评定</p>
+                                </div>
+                            </div>
+                            
+                            <div class="dispute-step">
+                                <div class="dispute-dot"></div>
+                                <div class="dispute-content">
+                                    <h4>解决方案</h4>
+                                    <p>根据评估结果提供补偿或确认物品状态</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <a href="#" class="btn" id="dispute-btn" onclick="showDisputeModal()">提交争议</a>
+                    </div>
+                    
+                    <div class="quality-feature-card">
+                        <div class="quality-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M1 0 0 1l2.2 3.081a1 1 0 0 0 .815.419h.07a1 1 0 0 1 .708.293l2.675 2.675-2.617 2.654A3.003 3.003 0 0 0 0 13a3 3 0 1 0 5.878-.851l2.654-2.617.968.968-.305.914a1 1 0 0 0 .242 1.023l3.356 3.356a1 1 0 0 0 1.414 0l1.586-1.586a1 1 0 0 0 0-1.414l-3.356-3.356a1 1 0 0 0-1.023-.242L10.5 9.5l-.96-.96 2.68-2.643A3.005 3.005 0 0 0 16 3c0-.269-.035-.53-.102-.777l-2.14 2.141L12 4l-.364-1.757L13.777.102a3 3 0 0 0-3.675 3.68L7.462 6.46 4.793 3.793a1 1 0 0 1-.293-.707v-.071a1 1 0 0 0-.419-.814L1 0zm9.646 10.646a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1-.708.708l-3-3a.5.5 0 0 1 0-.708zM3 11l.471.242.529.026.287.445.445.287.026.529L5 13l-.242.471-.026.529-.445.287-.287.445-.529.026L3 15l-.471-.242L2 14.732l-.287-.445L1.268 14l-.026-.529L1 13l.242-.471.026-.529.445-.287.287-.445.529-.026L3 11z"/>
+                            </svg>
+                        </div>
+                        <h3>物品维修指南</h3>
+                        <p>为常见物品类别提供简单维修和保养指南，延长物品使用寿命，增加二次流通价值。</p>
+                        
+                        <div class="repair-categories">
+                            <div class="repair-category" data-category="electronics" onclick="showRepairGuide('electronics')">
+                                <div class="category-icon">💻</div>
+                                <div class="category-name">电子产品</div>
+                            </div>
+                            <div class="repair-category" data-category="furniture" onclick="showRepairGuide('furniture')">
+                                <div class="category-icon">🪑</div>
+                                <div class="category-name">家具用品</div>
+                            </div>
+                            <div class="repair-category" data-category="clothing" onclick="showRepairGuide('clothing')">
+                                <div class="category-icon">👕</div>
+                                <div class="category-name">服装鞋帽</div>
+                            </div>
+                            <div class="repair-category" data-category="books" onclick="showRepairGuide('books')">
+                                <div class="category-icon">📚</div>
+                                <div class="category-name">图书教材</div>
+                            </div>
+                        </div>
+                        
+                        <div class="repair-content">
+                            <div class="repair-placeholder">点击上方类别查看维修指南</div>
+                            
+                            <div class="repair-guide" id="electronics-guide" style="display: none;">
+                                <h4>电子产品维修保养指南</h4>
+                                <ul class="repair-tips">
+                                    <li><strong>定期清洁</strong>：使用专业清洁剂清洁键盘、屏幕等部件</li>
+                                    <li><strong>散热维护</strong>：定期清理电脑风扇和散热孔的灰尘</li>
+                                    <li><strong>电池保养</strong>：避免频繁充放电，保持电量在20%-80%之间</li>
+                                    <li><strong>数据备份</strong>：定期备份重要数据，避免数据丢失</li>
+                                    <li><strong>软件更新</strong>：保持系统和应用程序为最新版本</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="repair-guide" id="furniture-guide" style="display: none;">
+                                <h4>家具用品维修保养指南</h4>
+                                <ul class="repair-tips">
+                                    <li><strong>木质家具</strong>：定期上蜡保养，避免阳光直射</li>
+                                    <li><strong>金属家具</strong>：防锈处理，定期擦拭保持干燥</li>
+                                    <li><strong>布艺家具</strong>：定期吸尘，局部污渍可用专业清洁剂处理</li>
+                                    <li><strong>螺丝松动</strong>：定期检查并拧紧螺丝，保持结构稳固</li>
+                                    <li><strong>划痕修复</strong>：使用同色木蜡笔或修复膏填补细小划痕</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="repair-guide" id="clothing-guide" style="display: none;">
+                                <h4>服装鞋帽维修保养指南</h4>
+                                <ul class="repair-tips">
+                                    <li><strong>衣物存放</strong>：悬挂保存，使用防尘罩，放置樟脑丸防虫</li>
+                                    <li><strong>洗涤技巧</strong>：按照标签说明正确洗涤，分类洗涤防染色</li>
+                                    <li><strong>鞋类保养</strong>：定期清洁，使用鞋撑保持形状，防水处理</li>
+                                    <li><strong>简易缝补</strong>：掌握基础针法，修补小破洞和脱线</li>
+                                    <li><strong>去除顽固污渍</strong>：不同材质对应不同去渍方法</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="repair-guide" id="books-guide" style="display: none;">
+                                <h4>图书教材维修保养指南</h4>
+                                <ul class="repair-tips">
+                                    <li><strong>防潮保存</strong>：存放在通风干燥处，配合干燥剂使用</li>
+                                    <li><strong>书脊修复</strong>：使用书籍专用胶水修复松动书脊</li>
+                                    <li><strong>页面平整</strong>：折角页面可用重物压平恢复</li>
+                                    <li><strong>清洁技巧</strong>：使用软橡皮擦除铅笔痕迹，勿用湿布擦拭</li>
+                                    <li><strong>防虫处理</strong>：定期检查，配合防虫剂使用</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <a href="#" class="btn" id="repair-guide-btn" onclick="downloadRepairGuide()">完整维修手册</a>
+                    </div>
+                </div>
+                
+                <div class="quality-stats">
+                    <div class="quality-stat">
+                        <div class="stat-number">98.3%</div>
+                        <div class="stat-label">交易满意度</div>
+                    </div>
+                    <div class="quality-stat">
+                        <div class="stat-number">3.8%</div>
+                        <div class="stat-label">争议率</div>
+                    </div>
+                    <div class="quality-stat">
+                        <div class="stat-number">24h</div>
+                        <div class="stat-label">争议处理时间</div>
+                    </div>
+                    <div class="quality-stat">
+                        <div class="stat-number">845+</div>
+                        <div class="stat-label">验证物品数</div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">⭐</div>
+                    <h3>环保排行榜</h3>
+                    <p>用星星值量化环保贡献，每周TOP3用户解锁「神秘盲盒」兑换资格。</p>
+                    <a href="#" class="btn" onclick="checkLoginAndNavigate('eco-leaderboard')">查看排行</a>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>可视化大屏</h3>
+                    <p>动态展示各校区物品流动数据，如"最抢手物品榜"、"低碳贡献值热力图"。</p>
+                    <a href="#" class="btn" onclick="checkLoginAndNavigate('data-visualization')">数据洞察</a>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3>AI损坏检测</h3>
+                    <p>上传照片时自动识别物品磨损/破损程度，标注完好度等级，保证交易透明。</p>
+                    <a href="#" class="btn" onclick="checkLoginAndNavigate('damage-detection')">体验检测</a>
+                </div>
+            </section>
+            
+            <section class="cta">
+                <h2>加入华师盲盒，成为环保先锋</h2>
+                <p>让闲置物品找到新主人，减少浪费，保护环境，还能获得积分奖励和社交乐趣。</p>
+                <a href="#" class="btn" onclick="showRegisterModal()">立即注册</a>
+            </section>
+                        
+            <section class="item-search-section">
+                <h2>寻找物品</h2>
+                <div class="search-container">
+                    <div class="search-box">
+                        <input type="text" id="item-search" placeholder="搜索物品名称、类别或描述...">
+                        <button id="search-btn" class="btn">搜索</button>
+                    </div>
+                    <div class="filter-container">
+                        <div class="filter-group">
+                            <label for="category-filter">物品类别</label>
+                            <select id="category-filter">
+                                <option value="">全部类别</option>
+                                <option value="books">教材书籍</option>
+                                <option value="electronics">电子设备</option>
+                                <option value="stationery">文具用品</option>
+                                <option value="daily">日常用品</option>
+                                <option value="sports">体育用品</option>
+                                <option value="others">其他物品</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="condition-filter">完好程度</label>
+                            <select id="condition-filter">
+                                <option value="">全部状态</option>
+                                <option value="10">全新 (10/10)</option>
+                                <option value="9">几乎全新 (9/10)</option>
+                                <option value="8">非常好 (8/10)</option>
+                                <option value="7">良好 (7/10)</option>
+                                <option value="6">一般 (6/10)</option>
+                                <option value="5">尚可使用 (5/10及以下)</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="campus-filter">校区</label>
+                            <select id="campus-filter">
+                                <option value="">全部校区</option>
+                                <option value="shipai">石牌校区</option>
+                                <option value="nanhai">南海校区</option>
+                                <option value="guangzhou">大学城校区</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="sort-by">排序方式</label>
+                            <select id="sort-by">
+                                <option value="newest">最新发布</option>
+                                <option value="popular">最受欢迎</option>
+                                <option value="condition">完好程度</option>
+                                <option value="match">匹配度</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="items-grid" id="items-container">
+                    <!-- 这里将通过JavaScript动态添加物品卡片 -->
+                </div>
+                
+                <div class="pagination" id="pagination">
+                    <!-- 分页控件将通过JavaScript动态生成 -->
+                </div>
+            </section>
+
+            <!-- 物品详情模态框 -->
+            <div id="item-modal" class="modal">
+                <div class="modal-content">
+                    <span class="close-modal">&times;</span>
+                    <div id="item-details">
+                        <!-- 物品详情将通过JavaScript动态加载 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="tab-admin" class="tab-content">
+            <section class="admin-dashboard">
+                <h2>管理系统控制台</h2>
+                <div class="dashboard-stats">
+                    <div class="dashboard-stat">
+                        <div class="dashboard-stat-number">1,245</div>
+                        <div>待审核物品</div>
+                    </div>
+                    <div class="dashboard-stat">
+                        <div class="dashboard-stat-number">348</div>
+                        <div>今日新增用户</div>
+                    </div>
+                    <div class="dashboard-stat">
+                        <div class="dashboard-stat-number">789</div>
+                        <div>今日交易量</div>
+                    </div>
+                    <div class="dashboard-stat">
+                        <div class="dashboard-stat-number">¥5,632</div>
+                        <div>今日交易额</div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-tables">
+                    <div class="dashboard-table">
+                        <h3>物品审核管理</h3>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>物品名称</th>
+                                    <th>发布者</th>
+                                    <th>完好度</th>
+                                    <th>提交时间</th>
+                                    <th>状态</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1001</td>
+                                    <td>高等数学教材(翁文老师亲签)</td>
+                                    <td>黎同学</td>
+                                    <td>9.5/10</td>
+                                    <td>2025-03-04 14:30</td>
+                                    <td><span class="status-badge status-pending">待审核</span></td>
+                                    <td>
+                                        <button class="action-btn action-view" onclick="viewItem(1001)">查看</button>
+                                        <button class="action-btn action-edit" onclick="reviewItem(1001)">审核</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>1002</td>
+                                    <td>机械键盘(降噪不吵舍友)</td>
+                                    <td>史同学</td>
+                                    <td>8.0/10</td>
+                                    <td>2025-03-04 15:12</td>
+                                    <td><span class="status-badge status-approved">已通过</span></td>
+                                    <td>
+                                        <button class="action-btn action-view" onclick="viewItem(1002)">查看</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>1003</td>
+                                    <td>宿舍小台灯(美的牌)</td>
+                                    <td>刘同学</td>
+                                    <td>7.5/10</td>
+                                    <td>2025-03-04 16:45</td>
+                                    <td><span class="status-badge status-rejected">已拒绝</span></td>
+                                    <td>
+                                        <button class="action-btn action-view" onclick="viewItem(1003)">查看</button>
+                                        <button class="action-btn action-edit" onclick="reviewItem(1003)">重审</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="dashboard-table">
+                        <h3>用户账号管理</h3>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>用户名</th>
+                                    <th>学院</th>
+                                    <th>注册时间</th>
+                                    <th>发布物品数</th>
+                                    <th>信用评分</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>2001</td>
+                                    <td>李同学</td>
+                                    <td>人工智能学院</td>
+                                    <td>2025-01-15</td>
+                                    <td>12</td>
+                                    <td>4.8/5.0</td>
+                                    <td>
+                                        <button class="action-btn action-view" onclick="viewUser(2001)">查看</button>
+                                        <button class="action-btn action-edit" onclick="editUser(2001)">编辑</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>2003</td>
+                                    <td>张同学</td>
+                                    <td>国际商学院</td>
+                                    <td>2025-02-20</td>
+                                    <td>5</td>
+                                    <td>4.2/5.0</td>
+                                    <td>
+                                        <button class="action-btn action-view" onclick="viewUser(2003)">查看</button>
+                                        <button class="action-btn action-edit" onclick="editUser(2003)">编辑</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="dashboard-table">
+                        <h3>交易系统管理</h3>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>交易ID</th>
+                                    <th>物品</th>
+                                    <th>买方</th>
+                                    <th>卖方</th>
+                                    <th>交易方式</th>
+                                    <th>交易金额</th>
+                                    <th>交易状态</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>T-3001</td>
+                                    <td>基础英语教材</td>
+                                    <td>赵同学</td>
+                                    <td>马同学</td>
+                                    <td>随机盲盒</td>
+                                    <td>¥25.00</td>
+                                    <td><span class="status-badge status-pending">待付款</span></td>
+                                    <td>
+                                        <button class="action-btn action-view" onclick="viewTransaction('T-3001')">查看</button>
+                                        <button class="action-btn action-edit" onclick="processTransaction('T-3001')">处理</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>T-3002</td>
+                                    <td>自行车打气筒</td>
+                                    <td>钱同学</td>
+                                    <td>李同学</td>
+                                    <td>指定盲盒</td>
+                                    <td>¥150.00</td>
+                                    <td><span class="status-badge status-approved">已完成</span></td>
+                                    <td>
+                                        <button class="action-btn action-view" onclick="viewTransaction('T-3002')">查看</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>T-3003</td>
+                                    <td>高钙牛奶两盒</td>
+                                    <td>孙同学</td>
+                                    <td>周同学</td>
+                                    <td>随机盲盒</td>
+                                    <td>¥66.00</td>
+                                    <td><span class="status-badge status-pending">配送中</span></td>
+                                    <td>
+                                        <button class="action-btn action-view" onclick="viewTransaction('T-3003')">查看</button>
+                                        <button class="action-btn action-edit" onclick="processTransaction('T-3003')">处理</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+        <div id="tab-user" class="tab-content">
+            <section class="user-profile">
+                <div class="profile-sidebar">
+                    <img src="https://tse1-mm.cn.bing.net/th/id/OIP-C.FzTScvSl9bPsCJBUeB2rswAAAA?w=179&h=140&c=7&r=0&o=5&dpr=2&pid=1.7" alt="用户头像" class="profile-avatar">
+                    <div class="profile-stats">
+                        <div class="profile-stat">
+                            <div class="profile-stat-label">用户名</div>
+                            <div>黎同学</div>
+                        </div>
+                        <div class="profile-stat">
+                            <div class="profile-stat-label">学院</div>
+                            <div>人工智能学院</div>
+                        </div>
+                        <div class="profile-stat">
+                            <div class="profile-stat-label">环保积分</div>
+                            <div>520</div>
+                        </div>
+                        <div class="profile-stat">
+                            <div class="profile-stat-label">闲置物品</div>
+                            <div>12件</div>
+                        </div>
+                        <div class="profile-stat">
+                            <div class="profile-stat-label">信用评分</div>
+                            <div>4.8/5.0</div>
+                        </div>
+                    </div>
+                    <a href="#" class="btn" style="width: 100%;" onclick="showProfileEditModal()">编辑资料</a>
+                </div>
+                
+                <div class="profile-content">
+                    <div class="tabs">
+                        <button class="tab-btn active" onclick="openUserTab(event, 'user-items')">我的物品</button>
+                        <button class="tab-btn" onclick="openUserTab(event, 'user-transactions')">交易记录</button>
+                        <button class="tab-btn" onclick="openUserTab(event, 'user-favorites')">收藏夹</button>
+                        <button class="tab-btn" onclick="openUserTab(event, 'user-reviews')">评价管理</button>
+                    </div>
+                    
+                    <div id="user-items" class="tab-content active">
+                        <h3>我发布的物品</h3>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>物品名称</th>
+                                    <th>发布日期</th>
+                                    <th>状态</th>
+                                    <th>浏览量</th>
+                                    <th>匹配度</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>一盒腰果</td>
+                                    <td>2025-03-01</td>
+                                    <td><span class="status-badge status-approved">匹配中</span></td>
+                                    <td>56</td>
+                                    <td>75%</td>
+                                    <td>
+                                        <button class="action-btn action-view" onclick="viewMyItem(1)">查看</button>
+                                        <button class="action-btn action-edit" onclick="editMyItem(1)">编辑</button>
+                                        <button class="action-btn action-delete" onclick="removeMyItem(1)">下架</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>电脑办公包</td>
+                                    <td>2025-02-15</td>
+                                    <td><span class="status-badge status-approved">已匹配</span></td>
+                                    <td>42</td>
+                                    <td>90%</td>
+                                    <td>
+                                        <button class="action-btn action-view" onclick="viewMyItem(2)">查看</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>篮球</td>
+                                    <td>2025-03-02</td>
+                                    <td><span class="status-badge status-pending">审核中</span></td>
+                                    <td>12</td>
+                                    <td>--</td>
+                                    <td>
+                                        <button class="action-btn action-view" onclick="viewMyItem(3)">查看</button>
+                                        <button class="action-btn action-edit" onclick="editMyItem(3)">编辑</button>
+                                        <button class="action-btn action-delete" onclick="removeMyItem(3)">下架</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div id="user-transactions" class="tab-content">
+                        <h3>我的交易记录</h3>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>交易ID</th>
+                                    <th>物品</th>
+                                    <th>交易对象</th>
+                                    <th>交易方式</th>
+                                    <th>交易金额</th>
+                                    <th>交易时间</th>
+                                    <th>状态</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>T-3001</td>
+                                    <td>桂格燕麦片3kg装</td>
+                                    <td>赵同学</td>
+                                    <td>随机盲盒</td>
+                                    <td>¥25.00</td>
+                                    <td>2023-03-04</td>
+                                    <td><span class="status-badge status-pending">待付款</span></td>
+                                    <td>
+                                        <button class="action-btn action-view" onclick="viewMyTransaction('T-3001')">查看</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>T-2985</td>
+                                    <td>数据结构教程</td>
+                                    <td>王同学</td>
+                                    <td>指定盲盒</td>
+                                    <td>¥30.00</td>
+                                    <td>2023-02-28</td>
+                                    <td><span class="status-badge status-approved">已完成</span></td>
+                                    <td>
+                                        <button class="action-btn action-view" onclick="viewMyTransaction('T-2985')">查看</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div id="user-favorites" class="tab-content">
+                        <h3>我的收藏夹</h3>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>物品名称</th>
+                                    <th>发布者</th>
+                                    <th>价格</th>
+                                    <th>收藏时间</th>
+                                    <th>状态</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>杜蕾斯避孕套</td>
+                                    <td>李同学</td>
+                                    <td>¥35.00</td>
+                                    <td>2024-11-03</td>
+                                    <td><span class="status-badge status-approved">可交易</span></td>
+                                    <td>
+                                        <button class="action-btn action-view" onclick="viewFavoriteItem(1)">查看</button>
+                                        <button class="action-btn action-edit" onclick="purchaseItem(1)">购买</button>
+                                        <button class="action-btn action-delete" onclick="removeFavorite(1)">取消收藏</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>卡西欧计算器</td>
+                                    <td>周同学</td>
+                                    <td>¥120.00</td>
+                                    <td>2023-03-01</td>
+                                    <td><span class="status-badge status-rejected">已售出</span></td>
+                                    <td>
+                                        <button class="action-btn action-view" onclick="viewFavoriteItem(2)">查看</button>
+                                        <button class="action-btn action-delete" onclick="removeFavorite(2)">取消收藏</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div id="user-reviews" class="tab-content">
+                        <h3>我的评价</h3>
+                        <div class="reviews-container">
+                            <div class="review-item">
+                                <div class="review-header">
+                                    <div class="review-product">人物:曾涵晞</div>
+                                    <div class="review-date">2024-09-28</div>
+                                </div>
+                                <div class="product-rating">
+                                    <span class="rating-star">★</span>
+                                    <span class="rating-star">★</span>
+                                    <span class="rating-star">★</span>
+                                    <span class="rating-star">★</span>
+                                    <span class="rating-star">★</span>
+                                    <span class="rating-count">5.0</span>
+                                </div>
+                                <div class="review-content">
+                                    <p>究竟是谁的女朋友这么漂亮?原来是我的呀!哈哈哈哈哈</p>
+                                </div>
+                                <div class="review-from">评价人：黎同学</div>
+                            </div>
+                            
+                            <div class="review-item">
+                                <div class="review-header">
+                                    <div class="review-product">物品：《局外人》</div>
+                                    <div class="review-date">2025-02-15</div>
+                                </div>
+                                <div class="product-rating">
+                                    <span class="rating-star">★</span>
+                                    <span class="rating-star">★</span>
+                                    <span class="rating-star">★</span>
+                                    <span class="rating-star">★</span>
+                                    <span class="rating-star" style="color: #ccc;">★</span>
+                                    <span class="rating-count">4.0</span>
+                                </div>
+                                <div class="review-content">
+                                    <p>书籍有少量笔记，但不影响阅读，总体来说还不错。</p>
+                                </div>
+                                <div class="review-from">评价人：李同学</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>  
+            </section>
+        </div>
+        
+        <div id="tab-community" class="tab-content">
+            <section class="community-forum">
+                <h2>华师盲盒社区讨论</h2>
+                <p style="margin-bottom: 1.5rem;">在这里，你可以与其他用户交流闲置物品利用心得，分享环保理念，寻求物品推荐，提出平台建议。</p>
+                
+                <div class="forum-post">
+                    <div class="post-header">
+                        <div class="post-author">
+                            <img src="https://cdn.pixabay.com/photo/2016/03/31/19/57/avatar-1295404_960_720.png" alt="用户头像" class="author-avatar">
+                            <div>
+                                <div class="author-name">张同学</div>
+                                <div class="author-title">心理学院 | 环保先锋</div>
+                            </div>
+                        </div>
+                        <div class="post-meta">发布于 2024-03-04 10:30</div>
+                    </div>
+                    <div class="post-content">
+                        <h4>【分享】如何高效利用教材闲置资源？</h4>
+                        <p>大家好！我是计算机学院的大三学生，每学期结束都会有很多用不到的教材。通过华师盲盒平台，我将过去两年的教材都成功匹配给了学弟学妹们，不仅减少了浪费，还收获了不少环保积分。</p>
+                        <p>我的小技巧：1. 保持书本干净，尽量不要做笔记在书上；2. 学期结束立即上传，匹配率会更高；3. 详细描述书本状态，增加信任度。</p>
+                        <p>大家有什么好的经验也可以分享！</p>
+                    </div>
+                    <div class="post-actions">
+                        <div class="post-action" onclick="likePost(1)">👍 点赞 (23)</div>
+                        <div class="post-action" onclick="showComments(1)">💬 评论 (8)</div>
+                        <div class="post-action" onclick="sharePost(1)">🔄 分享</div>
+                    </div>
+                </div>
+                
+                <div class="forum-post">
+                    <div class="post-header">
+                        <div class="post-author">
+                            <img src="https://cdn.pixabay.com/photo/2016/03/31/19/10/avatar-1294776_960_720.png" alt="用户头像" class="author-avatar">
+                            <div>
+                                <div class="author-name">李同学</div>
+                                <div class="author-title">阿伯丁学院 | 资源达人</div>
+                            </div>
+                        </div>
+                        <div class="post-meta">发布于 2025-03-03 15:45</div>
+                    </div>
+                    <div class="post-content">
+                        <h4>【建议】关于优化盲盒匹配机制的几点想法</h4>
+                        <p>使用平台一段时间后，我发现盲盒匹配机制还可以更加完善。目前主要基于专业相关度进行匹配，但我认为可以增加以下几个维度：</p>
+                        <p>1. 用户兴趣标签匹配：发布物品时可以添加兴趣标签，系统根据标签相似度进行匹配。</p>
+                        <p>2. 历史交易行为分析：根据用户过去的交易偏好推荐相似物品。</p>
+                        <p>3. 时间敏感度：临近开学/毕业季时，可以提高相关物品（如教材、宿舍用品）的匹配权重。</p>
+                        <p>希望平台团队考虑这些建议！</p>
+                    </div>
+                    <div class="post-actions">
+                        <div class="post-action" onclick="likePost(2)">👍 点赞 (17)</div>
+                        <div class="post-action" onclick="showComments(2)">💬 评论 (5)</div>
+                        <div class="post-action" onclick="sharePost(2)">🔄 分享</div>
+                    </div>
+                </div>
+                
+                <div class="forum-post">
+                    <div class="post-header">
+                        <div class="post-author">
+                            <img src="https://cdn.pixabay.com/photo/2016/03/31/19/56/avatar-1295397_960_720.png" alt="用户头像" class="author-avatar">
+                            <div>
+                                <div class="author-name">系统管理员</div>
+                                <div class="author-title">华师盲盒官方</div>
+                            </div>
+                        </div>
+                        <div class="post-meta">发布于 2025-03-02 09:00</div>
+                    </div>
+                    <div class="post-content">
+                        <h4>【公告】关于支付接口升级与评价系统优化的通知</h4>
+                        <p>亲爱的华师盲盒用户：</p>
+                        <p>为了提升平台交易体验，我们将于本周六（3月8日）凌晨2:00-4:00进行系统升级维护，主要更新内容如下：</p>
+                        <p>1. <strong>支付接口升级</strong>：新增微信支付、支付宝、校园一卡通支付渠道，提供更多支付选择。</p>
+                        <p>2. <strong>评价系统优化</strong>：引入多维度评分机制，包括物品完好度、描述匹配度、交易体验三个维度，更全面反映交易质量。</p>
+                        <p>3. <strong>社区讨论功能</strong>：正式推出讨论区功能，鼓励用户分享闲置物品利用经验。</p>
+                        <p>感谢大家的支持与理解！</p>
+                    </div>
+                    <div class="post-actions">
+                        <div class="post-action" onclick="likePost(3)">👍 点赞 (42)</div>
+                        <div class="post-action" onclick="showComments(3)">💬 评论 (12)</div>
+                        <div class="post-action" onclick="pinnedPost(3)">📌 置顶</div>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 2rem;">
+                    <a href="#" class="btn" onclick="checkLoginAndNavigate('create-post')">发布新帖子</a>
+                </div>
+            </section>
+            
+            <section class="cta">
+                <h2>参与社区讨论，贡献你的环保创意</h2>
+                <p>在华师盲盒社区，分享你的闲置物品处理心得，帮助他人更好地利用资源，一起为校园环保贡献力量。</p>
+                <a href="#" class="btn" onclick="checkLoginAndNavigate('create-post')">立即发帖</a>
+            </section>
+        </div>
+        <div id="tab-rewards" class="tab-content">
+            <section class="rewards-marketplace">
+                <h2>环保积分兑换商城</h2>
+                <p class="rewards-intro">用您获得的环保积分兑换校园食堂和小卖部的美食饮料！每次交易和分享都能获得积分，为环保做贡献的同时享受实际奖励。</p>
+                
+                <div class="user-points-display">
+                    <div class="user-points-icon">🌟</div>
+                    <div class="user-points-info">
+                        <div class="user-points-title">您的当前积分</div>
+                        <div class="user-points-value">520</div>
+                    </div>
+                    <a href="#" class="btn" onclick="showPointsHistoryModal()">查看积分记录</a>
+                </div>
+                
+                <div class="reward-categories">
+                    <button class="category-btn active" onclick="filterRewards('all')">全部商品</button>
+                    <button class="category-btn" onclick="filterRewards('food')">食堂美食</button>
+                    <button class="category-btn" onclick="filterRewards('drinks')">饮料饮品</button>
+                    <button class="category-btn" onclick="filterRewards('snacks')">零食小吃</button>
+                    <button class="category-btn" onclick="filterRewards('supplies')">日用品</button>
+                </div>
+                
+                <div class="rewards-grid">
+                    <!-- 食堂美食 -->
+                    <div class="reward-card" data-category="food">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+                            <!-- 卤鸡腿 -->
+                            <path d="M60 50 C100 30 140 60 150 120 C160 160 140 170 110 160 C80 150 60 140 50 110 C40 80 40 60 60 50" fill="#8B4513"/>
+                            <path d="M70 60 C100 45 130 70 140 120 C145 145 130 155 110 150 C85 145 70 135 60 110 C55 90 55 70 70 60" fill="#CD853F"/>
+                            <ellipse cx="150" cy="140" rx="15" ry="10" fill="#8B4513"/>
+                          </svg>
+                        <div class="reward-info">
+                            <h3>卤鸡腿</h3>
+                            <p>来自熹园食堂的招牌卤鸡腿，香味浓郁，肉质鲜嫩</p>
+                            <div class="reward-meta">
+                                <div class="reward-location">熹园一楼食堂</div>
+                                <div class="reward-stock">库存: 25</div>
+                            </div>
+                            <a href="#" class="btn" onclick="exchangeReward('food-1')">立即兑换</a>
+                        </div>
+                    </div>
+                    
+                    <div class="reward-card" data-category="food">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+                            <!-- 红烧排骨 -->
+                            <rect x="40" y="80" width="120" height="60" rx="10" fill="#A52A2A"/>
+                            <rect x="50" y="70" width="20" height="80" rx="5" fill="#8B0000"/>
+                            <rect x="90" y="70" width="20" height="80" rx="5" fill="#8B0000"/>
+                            <rect x="130" y="70" width="20" height="80" rx="5" fill="#8B0000"/>
+                            <ellipse cx="60" cy="110" rx="5" ry="15" fill="#FFD700"/>
+                            <ellipse cx="100" cy="110" rx="5" ry="15" fill="#FFD700"/>
+                            <ellipse cx="140" cy="110" rx="5" ry="15" fill="#FFD700"/>
+                          </svg>
+                        <div class="reward-info">
+                            <h3>红烧排骨</h3>
+                            <p>特色红烧排骨，口感酥软，味道醇厚</p>
+                            <div class="reward-meta">
+                                <div class="reward-location">熹园二楼食堂</div>
+                                <div class="reward-stock">库存: 18</div>
+                            </div>
+                            <a href="#" class="btn" onclick="exchangeReward('food-2')">立即兑换</a>
+                        </div>
+                    </div>
+                    
+                    <!-- 饮料饮品 -->
+                    <div class="reward-card" data-category="drinks">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+                            <!-- 可乐瓶 -->
+                            <path d="M85 30 L115 30 L115 50 L120 60 L120 160 C120 170 80 170 80 160 L80 60 L85 50 Z" fill="#3B3B3B"/>
+                            <path d="M90 35 L110 35 L110 50 L115 60 L115 155 C115 165 85 165 85 155 L85 60 L90 50 Z" fill="#8B0000"/>
+                            <ellipse cx="100" cy="40" rx="15" ry="5" fill="#C0C0C0"/>
+                            <path d="M90 70 C100 75 100 75 110 70" stroke="white" stroke-width="2" fill="none"/>
+                            <circle cx="100" cy="110" r="2" fill="white"/>
+                            <circle cx="105" cy="90" r="2" fill="white"/>
+                            <circle cx="95" cy="130" r="2" fill="white"/>
+                          </svg>
+                        <div class="reward-info">
+                            <h3>无糖生可乐</h3>
+                            <p>小卖部热销的无糖可乐，清爽解渴不含糖</p>
+                            <div class="reward-meta">
+                                <div class="reward-location">校园小卖部</div>
+                                <div class="reward-stock">库存: 42</div>
+                            </div>
+                            <a href="#" class="btn" onclick="exchangeReward('drinks-1')">立即兑换</a>
+                        </div>
+                    </div>
+                    
+                    <div class="reward-card" data-category="drinks">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+                            <!-- 奶茶 -->
+                            <path d="M70 50 L130 50 L120 170 L80 170 Z" fill="#FFCC99"/>
+                            <path d="M70 50 L130 50 L125 90 L75 90 Z" fill="#8B4513"/>
+                            <rect x="85" y="35" width="30" height="15" rx="3" fill="#FF0000"/>
+                            <path d="M95 50 L95 35 L105 35 L105 50" stroke="#FF0000" stroke-width="3" fill="none"/>
+                            <circle cx="85" cy="120" r="5" fill="#000000"/>
+                            <circle cx="100" cy="140" r="5" fill="#000000"/>
+                            <circle cx="115" cy="130" r="5" fill="#000000"/>
+                            <circle cx="90" cy="150" r="5" fill="#000000"/>
+                          </svg>
+                        <div class="reward-info">
+                            <h3>珍珠奶茶</h3>
+                            <p>校内奶茶店招牌珍珠奶茶，香浓顺滑</p>
+                            <div class="reward-meta">
+                                <div class="reward-location">校内奶茶店</div>
+                                <div class="reward-stock">库存: 15</div>
+                            </div>
+                            <a href="#" class="btn" onclick="exchangeReward('drinks-2')">立即兑换</a>
+                        </div>
+                    </div>
+                    
+                    <!-- 零食小吃 -->
+                    <div class="reward-card" data-category="snacks">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+                            <!-- 薯片 -->
+                            <path d="M60 60 C70 50 130 50 140 60 L160 140 C150 160 50 160 40 140 Z" fill="#FF9900"/>
+                            <path d="M65 65 C75 55 125 55 135 65 L150 135 C140 150 60 150 50 135 Z" fill="#FFCC00"/>
+                            <path d="M80 70 C90 65 110 65 120 70 L130 130 C120 140 80 140 70 130 Z" fill="#FFFF66"/>
+                            <ellipse cx="100" cy="105" rx="35" ry="40" fill="#FFCC00" stroke="#FF9900" stroke-width="2"/>
+                            <path d="M80 95 Q100 105 120 95" stroke="#FF9900" stroke-width="2" fill="none"/>
+                            <path d="M90 115 L110 115" stroke="#FF9900" stroke-width="2" fill="none"/>
+                          </svg>
+                        <div class="reward-info">
+                            <h3>黄瓜味薯片</h3>
+                            <p>校园小卖部人气零食，休闲时光的最佳伴侣</p>
+                            <div class="reward-meta">
+                                <div class="reward-location">校园小卖部</div>
+                                <div class="reward-stock">库存: 38</div>
+                            </div>
+                            <a href="#" class="btn" onclick="exchangeReward('snacks-1')">立即兑换</a>
+                        </div>
+                    </div>
+                    
+                    <div class="reward-card" data-category="snacks">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+                            <!-- 巧克力 -->
+                            <rect x="50" y="60" width="100" height="80" rx="5" fill="#8B4513"/>
+                            <rect x="60" y="70" width="80" height="60" rx="3" fill="#A0522D"/>
+                            <line x1="70" y1="70" x2="70" y2="130" stroke="#8B4513" stroke-width="2"/>
+                            <line x1="90" y1="70" x2="90" y2="130" stroke="#8B4513" stroke-width="2"/>
+                            <line x1="110" y1="70" x2="110" y2="130" stroke="#8B4513" stroke-width="2"/>
+                            <line x1="130" y1="70" x2="130" y2="130" stroke="#8B4513" stroke-width="2"/>
+                            <line x1="60" y1="90" x2="140" y2="90" stroke="#8B4513" stroke-width="2"/>
+                            <line x1="60" y1="110" x2="140" y2="110" stroke="#8B4513" stroke-width="2"/>
+                          </svg>
+                            <h3>德芙巧克力</h3>
+                            <p>丝滑香浓的巧克力，为学习生活补充能量</p>
+                            <div class="reward-meta">
+                                <div class="reward-location">校园小卖部</div>
+                                <div class="reward-stock">库存: 23</div>
+                            </div>
+                            <a href="#" class="btn" onclick="exchangeReward('snacks-2')">立即兑换</a>
+                        </div>
+                    </div>
+                    
+                    <!-- 日用品 -->
+                    <div class="reward-card" data-category="supplies">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+                            <!-- 笔记本 -->
+                            <rect x="40" y="60" width="120" height="80" rx="3" fill="#00BFFF"/>
+                            <rect x="45" y="65" width="110" height="70" rx="2" fill="#FFFFFF"/>
+                            <line x1="45" y1="85" x2="155" y2="85" stroke="#87CEFA" stroke-width="1"/>
+                            <line x1="45" y1="105" x2="155" y2="105" stroke="#87CEFA" stroke-width="1"/>
+                            <line x1="45" y1="125" x2="155" y2="125" stroke="#87CEFA" stroke-width="1"/>
+                            <line x1="60" y1="65" x2="60" y2="135" stroke="#87CEFA" stroke-width="1"/>
+                            <circle cx="35" cy="85" r="5" fill="#FF6347"/>
+                            <circle cx="35" cy="105" r="5" fill="#32CD32"/>
+                            <circle cx="35" cy="125" r="5" fill="#FFD700"/>
+                          </svg>
+                        <div class="reward-info">
+                            <h3>环保笔记本</h3>
+                            <p>使用再生纸制作的笔记本，为环保再添一份力量</p>
+                            <div class="reward-meta">
+                                <div class="reward-location">校园书店</div>
+                                <div class="reward-stock">库存: 20</div>
+                            </div>
+                            <a href="#" class="btn" onclick="exchangeReward('supplies-1')">立即兑换</a>
+                        </div>
+                    </div>
+                    
+                    <div class="reward-card" data-category="supplies">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+                            <!-- 保温杯 -->
+                            <path d="M80 40 L120 40 L120 50 L125 60 L125 170 L75 170 L75 60 L80 50 Z" fill="#C0C0C0"/>
+                            <path d="M85 50 L115 50 L115 55 L120 65 L120 165 L80 165 L80 65 L85 55 Z" fill="#00CED1"/>
+                            <rect x="80" y="40" width="40" height="10" rx="2" fill="#A9A9A9"/>
+                            <rect x="95" y="35" width="10" height="15" rx="2" fill="#A9A9A9"/>
+                            <circle cx="85" cy="95" r="3" fill="white"/>
+                            <circle cx="95" cy="115" r="3" fill="white"/>
+                            <circle cx="105" cy="85" r="3" fill="white"/>
+                            <circle cx="115" cy="135" r="3" fill="white"/>
+                          </svg>
+                        <div class="reward-info">
+                            <h3>保温水杯</h3>
+                            <p>校徽定制款保温杯，携带方便，保温效果好</p>
+                            <div class="reward-meta">
+                                <div class="reward-location">校园用品店</div>
+                                <div class="reward-stock">库存: 12</div>
+                            </div>
+                            <a href="#" class="btn" onclick="exchangeReward('supplies-2')">立即兑换</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="rewards-history">
+                    <h3>我的兑换记录</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>兑换物品</th>
+                                <th>兑换积分</th>
+                                <th>兑换时间</th>
+                                <th>兑换地点</th>
+                                <th>状态</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>珍珠奶茶</td>
+                                <td>45积分</td>
+                                <td>2025-02-28</td>
+                                <td>校内奶茶店</td>
+                                <td><span class="status-badge status-approved">已完成</span></td>
+                            </tr>
+                            <tr>
+                                <td>卤鸡腿</td>
+                                <td>50积分</td>
+                                <td>2025-03-03</td>
+                                <td>熹园食堂</td>
+                                <td><span class="status-badge status-pending">待领取</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>关于我们</h3>
+                <p>华师盲盒是华南师范大学计算机设计大赛项目，致力于打造校园闲置物品循环利用平台。</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>快速链接</h3>
+                <a href="#" onclick="openTab(event, 'tab-home')">首页</a>
+                <a href="#" onclick="scrollToSection('smart-publish')">智能发布</a>
+                <a href="#" onclick="scrollToSection('blind-box-matching')">盲盒匹配</a>
+                <a href="#" onclick="scrollToSection('handover-map')">交接地图</a>
+                <a href="#" onclick="openTab(event, 'tab-community')">社区讨论</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>特色活动</h3>
+                <a href="#" onclick="scrollToSection('graduation-special')">毕业季教材大流转</a>
+                <a href="#" onclick="checkLoginAndNavigate('semester-exchange')">开学季宿舍好物交换</a>
+                <a href="#" onclick="checkLoginAndNavigate('digital-trade')">数码产品换新季</a>
+                <a href="#" onclick="openTab(event, 'tab-rewards')">环保积分兑换周</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>联系我们</h3>
+                <p>邮箱: blindbox@scnu.edu.cn</p>
+                <p>微信公众号: 华师盲盒</p>
+                <p>地址: 华南师范大学南海校区</p>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2025 华师盲盒 - 校园闲置物品交换平台 | 华南师范大学计算机设计大赛项目</p>
+        </div>
+    </footer>
+    
+    <!-- 登录模态框 -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('login-modal')">&times;</span>
+            <h2>用户登录</h2>
+            <form id="login-form" onsubmit="return loginUser(event)">
+                <div class="form-group">
+                    <label for="login-username">用户名/学号</label>
+                    <input type="text" id="login-username" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">密码</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <div class="form-options">
+                    <div class="remember-me">
+                        <input type="checkbox" id="remember-me">
+                        <label for="remember-me">记住我</label>
+                    </div>
+                    <a href="#" onclick="showForgotPasswordModal()">忘记密码?</a>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn">登录</button>
+                </div>
+                <div class="form-footer">
+                    <p>还没有账号? <a href="#" onclick="showRegisterModal()">立即注册</a></p>
+                </div>
+            </form>
+            
+            <div class="social-login">
+                <p>其他登录方式</p>
+                <div class="social-buttons">
+                    <button class="social-btn wechat" onclick="socialLogin('wechat')">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M8.52 9.896c.27 0 .498-.097.698-.293.202-.195.3-.425.3-.69 0-.265-.098-.495-.3-.69-.2-.196-.43-.294-.7-.294-.27 0-.5.098-.7.294-.2.195-.3.425-.3.69 0 .265.1.495.3.69.2.196.43.293.7.293zm-2.2-4.447c.298 0 .548-.097.749-.294.2-.196.3-.427.3-.695 0-.265-.1-.492-.3-.686-.2-.19-.45-.29-.75-.29s-.55.1-.75.29c-.2.194-.3.42-.3.686 0 .268.1.499.3.695.2.197.451.294.751.294zM16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.746-3.89c.532-.486.796-1.086.796-1.8 0-.9-.397-1.61-1.192-2.141-.795-.53-1.85-.796-3.156-.796-1.305 0-2.36.267-3.156.796C4.908 2.598 4.5 3.31 4.5 4.21c0 .63.164 1.178.492 1.646a3.28 3.28 0 0 0 1.4 1.08c-.154.232-.35.56-.59.982-.24.42-.318.682-.24.786.08.105.157.14.24.105.077-.012.136-.05.176-.105l.885-.665c.122-.093.303-.232.54-.419.238-.185.39-.292.454-.317a8.71 8.71 0 0 0 1.948-.374c-.126.741-.499 1.337-1.12 1.786H3.52a3.25 3.25 0 0 0-.605-1.068 4.074 4.074 0 0 0-.974-.797c-.816-.501-1.224-1.136-1.224-1.905 0-.769.408-1.404 1.224-1.905A5.42 5.42 0 0 1 9.24 4.154c0 .755-.196 1.39-.59 1.905.394.316.748.617 1.05.901z"/>
+                        </svg>
+                        微信
+                    </button>
+                    <button class="social-btn qq" onclick="socialLogin('qq')">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0ZM3.857 8.124a.72.72 0 0 1-.696-.568.8.8 0 0 1 .301-.848c.009-.042-.006-.055-.077-.042a.612.612 0 0 0-.31.144.55.55 0 0 0-.15.277c-.02.115-.061.277-.14.47a1.297 1.297 0 0 1-.2.286c-.242.242-.713.182-.713.182.133-.13.233-.26.298-.391.057-.114.117-.3.177-.526a4.47 4.47 0 0 1 .1-.563c.105-.417.61-.585.977-.585.366 0 .857.222.857.657 0 .43-.248.695-.423.695Z"/>
+                            <path d="M4.85 7.388c-1.084 0-1.959-.56-1.959-1.252S3.767 4.884 4.85 4.884c1.085 0 1.958.56 1.958 1.252s-.873 1.252-1.958 1.252Zm4.243 0c-1.084 0-1.959-.56-1.959-1.252S8.01 4.884 9.093 4.884c1.085 0 1.96.56 1.96 1.252s-.875 1.252-1.96 1.252Z"/>
+                        </svg>
+                        QQ
+                    </button>
+                    <button class="social-btn weibo" onclick="socialLogin('weibo')">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0Zm4.47 9.098c-.156.211-.313.393-.488.57-.764.764-1.565 1.281-2.568 1.77-.56.273-1.14.46-1.772.585-.96.196-1.982.241-2.995.003a5.946 5.946 0 0 1-2.867-1.455 3.15 3.15 0 0 1-1.01-1.567A2.87 2.87 0 0 1 .8 7.3c.15-.973.708-1.67 1.601-2.106a4.322 4.322 0 0 1 2.21-.505c-.213-.07-.427-.15-.63-.24A2.43 2.43 0 0 1 2.82 2.53C3.66 2.238 4.46 2.15 5.447 2.292a5.258 5.258 0 0 1 1.525.495c.195.09.397.194.626.312.144.118.22.216.22.216s.108-.227.175-.333c.451-.766.919-1.17 1.627-1.402a2.89 2.89 0 0 1 1.031-.15c.563.019 1.014.285 1.254.8.282.592.101 1.245-.183 1.825-.241.494-.53.947-.823 1.406.066.007.13.017.196.032.583.094 1.02.387 1.289.877.197.357.246.744.181 1.142a2.028 2.028 0 0 1-1.096 1.487Z"/>
+                            <path d="M6.224 9.286a2.36 2.36 0 0 0-.987-.257c-.546-.018-.89.242-1.02.76-.11.45-.05.895.157 1.32.193.4.533.626.972.652.442.026.848-.13 1.135-.429.194-.199.305-.478.344-.82.046-.412-.06-.776-.285-1.09a.402.402 0 0 0-.316-.136Z"/>
+                        </svg>
+                        微博
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 注册模态框 -->
+    <div id="register-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('register-modal')">&times;</span>
+            <h2>用户注册</h2>
+            <form id="register-form" onsubmit="return registerUser(event)">
+                <div class="form-group">
+                    <label for="register-username">用户名</label>
+              
+                    <input type="text" id="register-username" required>
+                    <small>用户名只能包含字母、数字和下划线</small>
+                </div>
+                <div class="form-group">
+                    <label for="register-student-id">学号</label>
+                    <input type="text" id="register-student-id" required>
+                    <small>请输入有效的华南师范大学学号</small>
+                </div>
+                <div class="form-group">
+                    <label for="register-major">专业</label>
+                    <input type="text" id="register-major" required>    
+                </div>
+                <div class="form-group">
+                    <label for="register-email">邮箱</label>
+                    <input type="email" id="register-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">密码</label>
+                    <input type="password" id="register-password" required minlength="8">
+                    <small>密码长度不少于8位，包含字母和数字</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="register-confirm-password">确认密码</label>
+                    <input type="password" id="register-confirm-password" required minlength="8">
+                </div>
+                <div class="form-group">
+                    <label for="register-college">学院</label>
+                    <select id="register-college" required>
+                        <option value="">请选择学院</option>
+                        <option value="computer">计算机学院</option>
+                        <option value="ai">人工智能学院</option>
+                        <option value="education">教育学院</option>
+                        <option value="math">数学科学学院</option>
+                        <option value="psych">心理学院</option>
+                        <option value="business">国际商学院</option>
+                        <option value="foreign">外国语学院</option>
+                        <option value="physics">物理与电信工程学院</option>
+                        <option value="chemistry">化学学院</option>
+                        <option value="life">生命科学学院</option>
+                        <option value="environment">地理科学学院</option>
+                        <option value="art">美术学院</option>
+                        <option value="music">音乐学院</option>
+                        <option value="other">其他</option>
+                    </select>
+                </div>
+                <div class="form-options">
+                    <div class="agreement">
+                        <input type="checkbox" id="agree-terms" required>
+                        <label for="agree-terms">我已阅读并同意 <a href="#" onclick="showTermsModal()">用户协议</a> 和 <a href="#" onclick="showPrivacyModal()">隐私政策</a></label>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn">注册</button>
+                </div>
+                <div class="form-footer">
+                    <p>已有账号? <a href="#" onclick="showLoginModal()">立即登录</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 忘记密码模态框 -->
+    <div id="forgot-password-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('forgot-password-modal')">&times;</span>
+            <h2>重置密码</h2>
+            <form id="forgot-password-form" onsubmit="return resetPassword(event)">
+                <div class="form-group">
+                    <label for="reset-email">注册邮箱</label>
+                    <input type="email" id="reset-email" required>
+                </div>
+                <div class="form-group verification-code">
+                    <label for="reset-code">验证码</label>
+                    <div class="code-container">
+                        <input type="text" id="reset-code" required>
+                        <button type="button" class="btn get-code-btn" onclick="sendVerificationCode()">获取验证码</button>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn">提交</button>
+                </div>
+                <div class="form-footer">
+                    <p><a href="#" onclick="showLoginModal()">返回登录</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 用户协议模态框 -->
+    <div id="terms-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('terms-modal')">&times;</span>
+            <h2>用户协议</h2>
+            <div class="terms-content">
+                <p>欢迎使用华师盲盒校园闲置物品交换平台。请您仔细阅读以下协议内容，使用本平台即表示您已同意以下条款。</p>
+                
+                <h3>1. 服务条款</h3>
+                <p>华师盲盒提供校园内闲置物品交换、交易服务。用户需遵守平台规则，不得发布违法、违规信息。</p>
+                
+                <h3>2. 用户账号</h3>
+                <p>用户须提供真实、准确的个人信息进行注册，并保护账号安全。平台有权对违规账号进行限制处置。</p>
+                <h3>3. 交易规则</h3>
+                <p>用户通过平台进行物品交换、交易时，需确保物品描述准确，并对自己发布的物品质量负责。</p>
+                
+                <h3>4. 物品要求</h3>
+                <p>禁止在平台上发布、交易以下物品：违禁品、侵权物品、假冒伪劣商品、危险物品等。</p>
+                
+                <h3>5. 信用评价</h3>
+                <p>用户应维护良好的交易信用，平台将根据用户交易行为进行信用评价，低信用用户可能会受到相应限制。</p>
+                
+                <h3>6. 隐私保护</h3>
+                <p>平台将保护用户隐私信息，未经用户同意不会向第三方提供用户个人信息。</p>
+                
+                <h3>7. 免责声明</h3>
+                <p>平台仅提供信息发布与交流服务，对用户之间的交易行为不承担法律责任。</p>
+                
+                <h3>8. 协议修改</h3>
+                <p>平台有权随时修改本协议内容，修改后的协议将在平台公布。</p>
+                
+                <p>最后更新日期：2025年2月15日</p>
+            </div>
+            <div class="modal-actions">
+                <button class="btn" onclick="closeModal('terms-modal')">我已阅读并同意</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 隐私政策模态框 -->
+    <div id="privacy-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('privacy-modal')">&times;</span>
+            <h2>隐私政策</h2>
+            <div class="terms-content">
+                <p>华师盲盒平台（以下简称"平台"）重视用户的隐私保护。本隐私政策说明我们如何收集、使用和保护您的个人信息。</p>
+                
+                <h3>1. 信息收集</h3>
+                <p>我们收集的信息包括但不限于：学号、用户名、邮箱、学院信息等注册信息，以及交易记录、浏览历史、设备信息等使用数据。</p>
+                
+                <h3>2. 信息使用</h3>
+                <p>我们使用收集的信息用于：提供、维护和改进服务，进行身份验证，处理交易，提供个性化推荐，联系用户等。</p>
+                
+                <h3>3. 信息共享</h3>
+                <p>除非获得您的明确同意或法律要求，我们不会向第三方分享您的个人信息。</p>
+                
+                <h3>4. 信息安全</h3>
+                <p>我们采取合理的安全措施保护您的个人信息，防止未经授权的访问、披露或篡改。</p>
+                
+                <h3>5. Cookie使用</h3>
+                <p>平台使用Cookie技术存储和跟踪信息，以提供更好的用户体验。</p>
+                
+                <h3>6. 用户权利</h3>
+                <p>用户有权访问、更正、删除自己的个人信息，也可以选择撤回授权同意。</p>
+                
+                <h3>7. 政策更新</h3>
+                <p>我们可能会不时更新本隐私政策，更新后的政策将在平台公布。</p>
+                
+                <p>最后更新日期：2025年2月15日</p>
+            </div>
+            <div class="modal-actions">
+                <button class="btn" onclick="closeModal('privacy-modal')">我已阅读并同意</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 个人资料编辑模态框 -->
+    <div id="profile-edit-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('profile-edit-modal')">&times;</span>
+            <h2>编辑个人资料</h2>
+            <form id="profile-edit-form" onsubmit="return updateProfile(event)">
+                <div class="profile-avatar-edit">
+                    <img src="https://tse1-mm.cn.bing.net/th/id/OIP-C.FzTScvSl9bPsCJBUeB2rswAAAA?w=179&h=140&c=7&r=0&o=5&dpr=2&pid=1.7" alt="用户头像" id="preview-avatar">
+                    <input type="file" id="avatar-upload" accept="image/*" onchange="previewAvatar(this)">
+                    <label for="avatar-upload" class="btn avatar-upload-btn">更换头像</label>
+                </div>
+                
+                <div class="form-group">
+                    <label for="edit-nickname">昵称</label>
+                    <input type="text" id="edit-nickname" value="黎同学">
+                </div>
+                
+                <div class="form-group">
+                    <label for="edit-college">学院</label>
+                    <select id="edit-college">
+                        <option value="computer">计算机学院</option>
+                        <option value="ai" selected>人工智能学院</option>
+                        <option value="education">教育学院</option>
+                        <option value="math">数学科学学院</option>
+                        <option value="psych">心理学院</option>
+                        <option value="business">国际商学院</option>
+                        <option value="foreign">外国语学院</option>
+                        <option value="physics">物理与电信工程学院</option>
+                        <option value="chemistry">化学学院</option>
+                        <option value="life">生命科学学院</option>
+                        <option value="environment">地理科学学院</option>
+                        <option value="art">美术学院</option>
+                        <option value="music">音乐学院</option>
+                        <option value="other">其他</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="edit-email">邮箱</label>
+                    <input type="email" id="edit-email" value="example@scnu.edu.cn">
+                </div>
+                
+                <div class="form-group">
+                    <label for="edit-phone">手机号</label>
+                    <input type="tel" id="edit-phone" value="138****1234">
+                </div>
+                
+                <div class="form-group">
+                    <label for="edit-bio">个人简介</label>
+                    <textarea id="edit-bio" rows="4">华南师范大学人工智能学院学生，喜欢读书，热爱环保。</textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="edit-interests">兴趣标签</label>
+                    <input type="text" id="edit-interests" value="阅读,编程,环保,电影">
+                    <small>多个标签请用逗号分隔</small>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn">保存修改</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 地图模态框 -->
+    <div id="map-modal" class="modal">
+        <div class="modal-content map-modal-content">
+            <span class="close-modal" onclick="closeModal('map-modal')">&times;</span>
+            <h2>校园交接地图</h2>
+            <div class="map-container">
+                <div id="campus-map" style="width: 100%; height: 400px; background-color: #eee; display: flex; align-items: center; justify-content: center;">
+                    <p>此处将加载校园地图</p>
+                    <!-- 实际项目中应替换为真实地图组件 -->
+                </div>
+                <div class="map-controls">
+                    <div class="campus-selector">
+                        <label for="map-campus">选择校区：</label>
+                        <select id="map-campus" onchange="changeCampus()">
+                            <option value="shipai">石牌校区</option>
+                            <option value="nanhai">南海校区</option>
+                            <option value="guangzhou">大学城校区</option>
+                        </select>
+                    </div>
+                    <div class="map-filter">
+                        <label>筛选：</label>
+                        <button class="filter-btn active" onclick="filterMapPoints('all')">全部</button>
+                        <button class="filter-btn" onclick="filterMapPoints('available')">可用交接点</button>
+                        <button class="filter-btn" onclick="filterMapPoints('busy')">繁忙交接点</button>
+                    </div>
+                </div>
+                <div class="map-legend">
+                    <div class="legend-title">图例说明：</div>
+                    <div class="legend-items">
+                        <div class="legend-item">
+                            <div class="legend-color" style="background-color: #4CAF50;"></div>
+                            <div>可用交接点 (空闲)</div>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background-color: #FFC107;"></div>
+                            <div>较忙交接点 (部分可预约)</div>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background-color: #F44336;"></div>
+                            <div>繁忙交接点 (暂无可用时段)</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="handover-points">
+                    <h3>交接点列表</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>交接点名称</th>
+                                <th>位置描述</th>
+                                <th>营业时间</th>
+                                <th>当前状态</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>石牌正门</td>
+                                <td>石牌校区正门保安亭旁</td>
+                                <td>08:00-22:00</td>
+                                <td><span class="status-badge status-approved">空闲</span></td>
+                                <td><button class="btn" onclick="reserveHandoverPoint('shipai-gate')">预约</button></td>
+                            </tr>
+                            <tr>
+                                <td>石牌图书馆</td>
+                                <td>图书馆一楼大厅服务台</td>
+                                <td>09:00-21:00</td>
+                                <td><span class="status-badge status-pending">较忙</span></td>
+                                <td><button class="btn" onclick="reserveHandoverPoint('shipai-library')">预约</button></td>
+                            </tr>
+                            <tr>
+                                <td>石牌一食堂</td>
+                                <td>一食堂东侧快递柜旁</td>
+                                <td>07:00-21:00</td>
+                                <td><span class="status-badge status-rejected">繁忙</span></td>
+                                <td><button class="btn" disabled>预约</button></td>
+                            </tr>
+                            <tr>
+                                <td>石牌宿舍区</td>
+                                <td>学生宿舍A区公共休息室</td>
+                                <td>08:00-22:30</td>
+                                <td><span class="status-badge status-approved">空闲</span></td>
+                                <td><button class="btn" onclick="reserveHandoverPoint('shipai-dorm')">预约</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 发布物品模态框 -->
+    <div id="publish-item-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('publish-item-modal')">&times;</span>
+            <h2>发布闲置物品</h2>
+            <form id="publish-item-form" onsubmit="return publishItem(event)">
+                <div class="form-group">
+                    <label for="item-name">物品名称</label>
+                    <input type="text" id="item-name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="item-category">物品类别</label>
+                    <select id="item-category" required>
+                        <option value="">请选择类别</option>
+                        <option value="books">教材书籍</option>
+                        <option value="electronics">电子设备</option>
+                        <option value="stationery">文具用品</option>
+                        <option value="daily">日常用品</option>
+                        <option value="sports">体育用品</option>
+                        <option value="others">其他物品</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="item-condition">完好程度</label>
+                    <select id="item-condition" required>
+                        <option value="">请选择完好程度</option>
+                        <option value="10">全新 (10/10)</option>
+                        <option value="9">几乎全新 (9/10)</option>
+                        <option value="8">非常好 (8/10)</option>
+                        <option value="7">良好 (7/10)</option>
+                        <option value="6">一般 (6/10)</option>
+                        <option value="5">尚可使用 (5/10及以下)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="item-campus">所在校区</label>
+                    <select id="item-campus" required>
+                        <option value="">请选择校区</option>
+                        <option value="shipai">石牌校区</option>
+                        <option value="nanhai">南海校区</option>
+                        <option value="guangzhou">大学城校区</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="item-price">定价 (元)</label>
+                    <input type="number" id="item-price" min="0" step="0.1" required>
+                    <small>设置为0表示免费赠予</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="item-description">物品描述</label>
+                    <textarea id="item-description" rows="5" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>物品照片上传</label>
+                    <div class="image-upload-container">
+                        <div class="image-upload-box" onclick="triggerImageUpload()">
+                            <div class="upload-icon">+</div>
+                            <div>点击上传照片</div>
+                            <small>支持jpg、png格式，最多3张</small>
+                        </div>
+                        <input type="file" id="item-images" accept="image/*" multiple style="display: none;" onchange="previewImages(this)">
+                        <div id="image-preview-container" class="image-preview-container"></div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="item-tags">标签</label>
+                    <input type="text" id="item-tags">
+                    <small>多个标签用逗号分隔，便于匹配</small>
+                </div>
+                
+                <div class="ai-detection-section">
+                    <h3>AI检测结果</h3>
+                    <p class="detection-placeholder">上传图片后，AI将自动分析物品类别、完好度，并生成描述建议</p>
+                    <div id="ai-results" style="display: none;">
+                        <div class="ai-result-item">
+                            <div class="result-label">检测类别：</div>
+                            <div class="result-value" id="ai-category"></div>
+                        </div>
+                        <div class="ai-result-item">
+                            <div class="result-label">估计完好度：</div>
+                            <div class="result-value" id="ai-condition"></div>
+                        </div>
+                        <div class="ai-result-item">
+                            <div class="result-label">描述建议：</div>
+                            <div class="result-value" id="ai-description"></div>
+                            <button type="button" class="btn small-btn" onclick="useAIDescription()">使用</button>
+                        </div>
+                        <div class="ai-result-item">
+                            <div class="result-label">建议标签：</div>
+                            <div class="result-value" id="ai-tags"></div>
+                            <button type="button" class="btn small-btn" onclick="useAITags()">使用</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn">发布物品</button>
+                    <button type="button" class="btn outline-btn" onclick="saveAsDraft()">保存草稿</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 预约交接点模态框 -->
+    <div id="reservation-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('reservation-modal')">&times;</span>
+            <h2>预约交接时间</h2>
+            <div class="reservation-info">
+                <div class="info-item">
+                    <div class="info-label">交接点：</div>
+                    <div class="info-value" id="reservation-point-name">石牌正门</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">位置：</div>
+                    <div class="info-value" id="reservation-point-location">石牌校区正门保安亭旁</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">营业时间：</div>
+                    <div class="info-value" id="reservation-point-hours">08:00-22:00</div>
+                </div>
+            </div>
+            
+            <form id="reservation-form" onsubmit="return confirmReservation(event)">
+                <div class="form-group">
+                    <label for="reservation-date">选择日期</label>
+                    <input type="date" id="reservation-date" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="reservation-time">选择时间段</label>
+                    <select id="reservation-time" required>
+                        <option value="">请选择时间段</option>
+                        <option value="08:00-09:00">08:00-09:00</option>
+                        <option value="09:00-10:00">09:00-10:00</option>
+                        <option value="10:00-11:00">10:00-11:00</option>
+                        <option value="11:00-12:00">11:00-12:00</option>
+                        <option value="14:00-15:00">14:00-15:00</option>
+                        <option value="15:00-16:00">15:00-16:00</option>
+                        <option value="16:00-17:00">16:00-17:00</option>
+                        <option value="17:00-18:00">17:00-18:00</option>
+                        <option value="19:00-20:00">19:00-20:00</option>
+                        <option value="20:00-21:00">20:00-21:00</option>
+                        <option value="21:00-22:00">21:00-22:00</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="reservation-transaction">关联交易</label>
+                    <select id="reservation-transaction" required>
+                        <option value="">请选择关联交易</option>
+                        <option value="T-3001">T-3001 基础英语教材 (与赵同学)</option>
+                        <option value="T-3002">T-3002 自行车打气筒 (与钱同学)</option>
+                        <option value="new">创建新交易</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="reservation-note">备注</label>
+                    <textarea id="reservation-note" rows="3"></textarea>
+                </div>
+                
+                <div class="reservation-notice">
+                    <h4>预约须知：</h4>
+                    <ul>
+                        <li>预约成功后将生成交接码，请凭码前往交接点</li>
+                        <li>如需取消预约，请提前2小时操作，否则将扣除信用分</li>
+                        <li>请按时到达交接点，超时15分钟将自动取消预约</li>
+                        <li>交接时请确认物品状况，完成交易后在系统确认</li>
+                    </ul>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn">确认预约</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 积分记录模态框 -->
+    <div id="points-history-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('points-history-modal')">&times;</span>
+            <h2>积分记录</h2>
+            
+            <div class="points-summary">
+                <div class="points-item">
+                    <div class="points-label">当前积分</div>
+                    <div class="points-value">520</div>
+                </div>
+                <div class="points-item">
+                    <div class="points-label">本月获得</div>
+                    <div class="points-value">+85</div>
+                </div>
+                <div class="points-item">
+                    <div class="points-label">本月使用</div>
+                    <div class="points-value">-50</div>
+                </div>
+                <div class="points-item">
+                    <div class="points-label">积分等级</div>
+                    <div class="points-value">环保达人</div>
+                </div>
+            </div>
+            
+            <div class="points-filter">
+                <div class="filter-item">
+                    <label for="points-date-range">时间范围：</label>
+                    <select id="points-date-range" onchange="filterPointsHistory()">
+                        <option value="all">全部</option>
+                        <option value="this-month">本月</option>
+                        <option value="last-month">上月</option>
+                        <option value="last-three-months">最近三个月</option>
+                        <option value="custom">自定义</option>
+                    </select>
+                </div>
+                <div class="filter-item">
+                    <label for="points-type">类型：</label>
+                    <select id="points-type" onchange="filterPointsHistory()">
+                        <option value="all">全部</option>
+                        <option value="income">收入</option>
+                        <option value="expense">支出</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="points-history-list">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>时间</th>
+                            <th>事件</th>
+                            <th>积分变化</th>
+                            <th>余额</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2025-03-03 14:25</td>
+                            <td>兑换商品：卤鸡腿</td>
+                            <td class="points-expense">-50</td>
+                            <td>520</td>
+                        </tr>
+                        <tr>
+                            <td>2025-03-02 16:15</td>
+                            <td>完成交易：数据结构教程</td>
+                            <td class="points-income">+30</td>
+                            <td>570</td>
+                        </tr>
+                        <tr>
+                            <td>2025-02-28 11:05</td>
+                            <td>兑换商品：珍珠奶茶</td>
+                            <td class="points-expense">-45</td>
+                            <td>540</td>
+                        </tr>
+                        <tr>
+                            <td>2025-02-25 09:30</td>
+                            <td>发帖分享：闲置物品利用心得</td>
+                            <td class="points-income">+15</td>
+                            <td>585</td>
+                        </tr>
+                        <tr>
+                            <td>2025-02-20 18:45</td>
+                            <td>完成交易：篮球</td>
+                            <td class="points-income">+40</td>
+                            <td>570</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="points-rules">
+                <h3>积分规则</h3>
+                <div class="rules-columns">
+                    <div class="rules-column">
+                        <h4>获取积分</h4>
+                        <ul>
+                            <li>发布物品：+5分/件</li>
+                            <li>完成交易：+20~50分 (根据物品价值)</li>
+                            <li>发帖分享：+15分/篇</li>
+                            <li>评价交易：+5分/次</li>
+                            <li>邀请新用户：+30分/人</li>
+                        </ul>
+                    </div>
+                    <div class="rules-column">
+                        <h4>积分等级</h4>
+                        <ul>
+                            <li>环保新手：0-200分</li>
+                            <li>环保学徒：201-500分</li>
+                            <li>环保达人：501-1000分</li>
+                            <li>环保专家：1001-2000分</li>
+                            <li>环保先锋：2000分以上</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // 功能实现JS代码
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 初始化物品列表
+            if (document.getElementById('items-container')) {
+                displayItems(sampleItems);
+                setupPagination(sampleItems);
+                setupFilters();
+                setupModal();
+            }
+            
+            // 初始化修复指南交互
+            setupRepairGuides();
+            
+            // 检查用户登录状态
+            checkLoginStatus();
+        });
+
+        // 打开标签页
+        function openTab(evt, tabId) {
+            // 隐藏所有标签内容
+            var tabContents = document.getElementsByClassName("tab-content");
+            for (var i = 0; i < tabContents.length; i++) {
+                tabContents[i].style.display = "none";
+            }
+            
+            // 移除所有标签按钮的active类
+            var tabButtons = document.getElementsByClassName("tab-btn");
+            for (var i = 0; i < tabButtons.length; i++) {
+                tabButtons[i].className = tabButtons[i].className.replace(" active", "");
+            }
+            
+            // 显示当前标签并添加active类到按钮
+            document.getElementById(tabId).style.display = "block";
+            
+            // 如果事件存在，为按钮添加active类
+            if (evt) {
+                evt.currentTarget.className += " active";
+            }
+            
+            // 保存当前标签到会话存储
+            sessionStorage.setItem('activeTab', tabId);
+        }
+        
+        // 用户标签页切换
+        function openUserTab(evt, tabId) {
+            // 隐藏用户标签内容
+            var userTabContents = document.querySelectorAll(".profile-content .tab-content");
+            for (var i = 0; i < userTabContents.length; i++) {
+                userTabContents[i].style.display = "none";
+            }
+            
+            // 移除用户标签按钮的active类
+            var userTabButtons = document.querySelectorAll(".profile-content .tab-btn");
+            for (var i = 0; i < userTabButtons.length; i++) {
+                userTabButtons[i].className = userTabButtons[i].className.replace(" active", "");
+            }
+            // 显示当前用户标签并添加active类到按钮
+            document.getElementById(tabId).style.display = "block";
+            evt.currentTarget.className += " active";
+            
+            // 保存当前用户标签到会话存储
+            sessionStorage.setItem('activeUserTab', tabId);
+        }
+        
+        // 滚动到页面特定部分
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                // 先确保在主页标签
+                openTab(null, 'tab-home');
+                
+                // 滚动到目标部分
+                setTimeout(() => {
+                    section.scrollIntoView({ behavior: 'smooth' });
+                }, 100);
+            }
+        }
+        
+        // 显示/隐藏模态框
+        function showModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.style.display = 'block';
+            }
+        }
+        
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.style.display = 'none';
+            }
+        }
+        
+        // 点击模态框外部关闭
+        window.addEventListener('click', function(event) {
+            const modals = document.getElementsByClassName('modal');
+            for (let i = 0; i < modals.length; i++) {
+                if (event.target === modals[i]) {
+                    modals[i].style.display = 'none';
+                }
+            }
+        });
+        
+        // 登录相关函数
+        function showLoginModal() {
+            closeModal('register-modal');
+            closeModal('forgot-password-modal');
+            showModal('login-modal');
+        }
+        
+        function showRegisterModal() {
+            closeModal('login-modal');
+            closeModal('forgot-password-modal');
+            showModal('register-modal');
+        }
+        
+        function showForgotPasswordModal() {
+            closeModal('login-modal');
+            showModal('forgot-password-modal');
+        }
+        
+        function showTermsModal() {
+            showModal('terms-modal');
+        }
+        
+        function showPrivacyModal() {
+            showModal('privacy-modal');
+        }
+        
+        function loginUser(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('login-username').value;
+            const password = document.getElementById('login-password').value;
+            
+            // 这里应该发送到服务器验证，这里仅做模拟
+            if (username && password) {
+                // 模拟登录成功
+                localStorage.setItem('isLoggedIn', 'true');
+                localStorage.setItem('username', username);
+                
+                // 更新界面
+                updateLoginUI(true);
+                closeModal('login-modal');
+                
+                // 显示提示信息
+                alert('登录成功！欢迎回到华师盲盒。');
+            } else {
+                alert('请输入用户名和密码！');
+            }
+            
+            return false;
+        }
+        
+        function registerUser(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('register-username').value;
+            const studentId = document.getElementById('register-student-id').value;
+            const email = document.getElementById('register-email').value;
+            const password = document.getElementById('register-password').value;
+            const confirmPassword = document.getElementById('register-confirm-password').value;
+            const college = document.getElementById('register-college').value;
+            const agreeTerms = document.getElementById('agree-terms').checked;
+            
+            // 表单验证
+            if (!username || !studentId || !email || !password || !college) {
+                alert('请填写所有必填字段！');
+                return false;
+            }
+            
+            if (password !== confirmPassword) {
+                alert('两次输入的密码不一致！');
+                return false;
+            }
+            
+            if (!agreeTerms) {
+                alert('请阅读并同意用户协议和隐私政策！');
+                return false;
+            }
+            
+            // 模拟注册成功
+            localStorage.setItem('isLoggedIn', 'true');
+            localStorage.setItem('username', username);
+            
+            // 更新界面
+            updateLoginUI(true);
+            closeModal('register-modal');
+            
+            // 显示提示信息
+            alert('注册成功！欢迎加入华师盲盒。');
+            
+            return false;
+        }
+        
+        function resetPassword(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('reset-email').value;
+            const code = document.getElementById('reset-code').value;
+            
+            if (!email || !code) {
+                alert('请填写邮箱和验证码！');
+                return false;
+            }
+            
+            // 模拟重置密码流程
+            alert('密码重置链接已发送到您的邮箱，请查收！');
+            closeModal('forgot-password-modal');
+            showLoginModal();
+            
+            return false;
+        }
+        
+        function logoutUser() {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('username');
+            
+            // 更新界面
+            updateLoginUI(false);
+            
+            // 回到首页
+            openTab(null, 'tab-home');
+        }
+        
+        function updateLoginUI(isLoggedIn) {
+            const loginBtn = document.getElementById('login-btn');
+            const registerBtn = document.getElementById('register-btn');
+            const userCenterBtn = document.getElementById('user-center-btn');
+            const logoutBtn = document.getElementById('logout-btn');
+            
+            if (isLoggedIn) {
+                loginBtn.style.display = 'none';
+                registerBtn.style.display = 'none';
+                userCenterBtn.style.display = 'inline-block';
+                logoutBtn.style.display = 'inline-block';
+            } else {
+                loginBtn.style.display = 'inline-block';
+                registerBtn.style.display = 'inline-block';
+                userCenterBtn.style.display = 'none';
+                logoutBtn.style.display = 'none';
+            }
+        }
+        
+        function checkLoginStatus() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            updateLoginUI(isLoggedIn);
+            
+            // 恢复之前的标签状态
+            const activeTab = sessionStorage.getItem('activeTab');
+            if (activeTab) {
+                openTab(null, activeTab);
+            }
+            
+            const activeUserTab = sessionStorage.getItem('activeUserTab');
+            if (activeUserTab) {
+                document.getElementById(activeUserTab).style.display = 'block';
+                // 更新按钮状态
+                const userTabBtns = document.querySelectorAll(".profile-content .tab-btn");
+                for (let btn of userTabBtns) {
+                    if (btn.getAttribute('onclick').includes(activeUserTab)) {
+                        btn.classList.add('active');
+                    } else {
+                        btn.classList.remove('active');
+                    }
+                }
+            }
+        }
+        
+        // 登录检查和导航
+        function checkLoginAndNavigate(destination) {
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            
+            if (!isLoggedIn) {
+                alert('请先登录以访问该功能！');
+                showLoginModal();
+                return;
+            }
+            
+            // 根据目标进行导航
+            switch (destination) {
+                case 'publish-item':
+                    showModal('publish-item-modal');
+                    break;
+                case 'matching-pool':
+                    openTab(null, 'tab-home');
+                    scrollToSection('blind-box-matching');
+                    // 可以在这里添加更多的匹配池逻辑
+                    alert('正在为您查找最适合的物品匹配...');
+                    break;
+                case 'batch-upload':
+                    showModal('publish-item-modal');
+                    // 可以在这里添加批量上传逻辑
+                    alert('批量上传功能已为您激活');
+                    break;
+                case 'luggage-service':
+                    // 行李寄存服务页面
+                    alert('即将进入行李寄存与转运服务页面');
+                    break;
+                case 'donation-program':
+                    // "留给学弟学妹"计划页面
+                    alert('欢迎参与"留给学弟学妹"计划');
+                    break;
+                case 'eco-leaderboard':
+                    // 环保排行榜页面
+                    alert('正在加载环保排行榜...');
+                    break;
+                case 'data-visualization':
+                    // 数据可视化页面
+                    alert('正在生成数据可视化大屏...');
+                    break;
+                case 'damage-detection':
+                    // AI损坏检测页面
+                    showModal('publish-item-modal');
+                    alert('AI损坏检测已准备就绪，请上传物品照片');
+                    break;
+                case 'create-post':
+                    // 创建帖子页面
+                    alert('即将进入发帖页面');
+                    break;
+                case 'semester-exchange':
+                    // 开学季宿舍好物交换页面
+                    alert('欢迎参与开学季宿舍好物交换活动');
+                    break;
+                case 'digital-trade':
+                    // 数码产品换新季页面
+                    alert('欢迎参与数码产品换新季活动');
+                    break;
+                default:
+                    console.log('未知目标：', destination);
+            }
+        }
+        
+        // 社交登录
+        function socialLogin(platform) {
+            // 这里应该实现相应的社交平台登录逻辑
+            alert(`正在使用${getPlatformName(platform)}登录，请稍候...`);
+            
+            // 模拟登录成功
+            setTimeout(() => {
+                localStorage.setItem('isLoggedIn', 'true');
+                localStorage.setItem('username', `${platform}用户`);
+                
+                // 更新界面
+                updateLoginUI(true);
+                closeModal('login-modal');
+                
+                // 显示提示信息
+                alert(`使用${getPlatformName(platform)}登录成功！`);
+            }, 1000);
+        }
+        
+        function getPlatformName(platform) {
+            switch (platform) {
+                case 'wechat': return '微信';
+                case 'qq': return 'QQ';
+                case 'weibo': return '微博';
+                default: return platform;
+            }
+        }
+        
+        // 发送验证码
+        function sendVerificationCode() {
+            const email = document.getElementById('reset-email').value;
+            
+            if (!email) {
+                alert('请输入邮箱地址！');
+                return;
+            }
+            
+            // 模拟发送验证码
+            alert(`验证码已发送到邮箱 ${email}，请查收！`);
+            
+            // 禁用按钮并开始倒计时
+            const codeBtn = document.querySelector('.get-code-btn');
+            let countdown = 60;
+            codeBtn.disabled = true;
+            codeBtn.textContent = `${countdown}秒后重新获取`;
+            
+            const timer = setInterval(() => {
+                countdown--;
+                if (countdown <= 0) {
+                    clearInterval(timer);
+                    codeBtn.disabled = false;
+                    codeBtn.textContent = '获取验证码';
+                } else {
+                    codeBtn.textContent = `${countdown}秒后重新获取`;
+                }
+            }, 1000);
+        }
+        
+        // 个人资料编辑
+        function showProfileEditModal() {
+            showModal('profile-edit-modal');
+        }
+        
+        function updateProfile(event) {
+            event.preventDefault();
+            
+            // 获取表单数据
+            const nickname = document.getElementById('edit-nickname').value;
+            const college = document.getElementById('edit-college').value;
+            const email = document.getElementById('edit-email').value;
+            const phone = document.getElementById('edit-phone').value;
+            const bio = document.getElementById('edit-bio').value;
+            const interests = document.getElementById('edit-interests').value;
+            
+            // 模拟更新资料
+            alert('个人资料已成功更新！');
+            closeModal('profile-edit-modal');
+            
+            return false;
+        }
+        
+        function previewAvatar(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    document.getElementById('preview-avatar').src = e.target.result;
+                };
+                
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+        
+        // 毕业生特别计划
+        function activateGraduationPlan() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            
+            if (!isLoggedIn) {
+                alert('请先登录以启用毕业生特别计划！');
+                showLoginModal();
+                return;
+            }
+            
+            // 显示确认对话框
+            if (confirm('是否确认启用毕业生特别计划？启用后将解锁批量上传、行李寄存和定向捐赠等特权功能。')) {
+                alert('毕业生特别计划已启用！请前往个人中心查看详细功能。');
+                // 这里可以添加更多逻辑，如更新用户状态、显示特定界面等
+            }
+        }
+        
+        // 物品质量保证机制功能
+        function showVerificationModal() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            
+            if (!isLoggedIn) {
+                alert('请先登录以使用第三方验证服务！');
+                showLoginModal();
+                return;
+            }
+            
+            // 创建模态框HTML
+            const modalHTML = `
+            <div id="verification-modal" class="modal">
+                <div class="modal-content">
+                    <span class="close-modal" onclick="closeModal('verification-modal')">&times;</span>
+                    <h3>申请第三方验证</h3>
+                    <form id="verification-form" onsubmit="return submitVerification(event)">
+                        <div class="form-group">
+                            <label for="item-name">物品名称</label>
+                            <input type="text" id="item-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="item-value">物品估值 (元)</label>
+                            <input type="number" id="item-value" min="100" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="item-category">物品类别</label>
+                            <select id="item-category" required>
+                                <option value="">请选择类别</option>
+                                <option value="electronics">电子设备</option>
+                                <option value="books">教材书籍</option>
+                                <option value="furniture">家具用品</option>
+                                <option value="clothing">服装鞋帽</option>
+                                <option value="others">其他物品</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="verification-location">验证地点</label>
+                            <select id="verification-location" required>
+                                <option value="">请选择验证点</option>
+                                <option value="shipai-center">石牌校区中心验证点</option>
+                                <option value="nanhai-center">南海校区中心验证点</option>
+                                <option value="guangzhou-center">大学城校区中心验证点</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="verification-date">预约日期</label>
+                            <input type="date" id="verification-date" required>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn">提交申请</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            `;
+            
+            // 添加模态框到页面
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+            
+            // 获取模态框元素
+            const modal = document.getElementById('verification-modal');
+            
+            // 显示模态框
+            modal.style.display = 'block';
+        }
+        
+        function submitVerification(event) {
+            event.preventDefault();
+            alert('验证申请已提交成功！我们将通过短信通知您验证详情。');
+            closeModal('verification-modal');
+            document.getElementById('verification-modal').remove();
+            return false;
+        }
+        
+        // 争议提交模态框
+        function showDisputeModal() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            
+            if (!isLoggedIn) {
+                alert('请先登录以提交争议！');
+                showLoginModal();
+                return;
+            }
+            
+            // 创建模态框HTML
+            const modalHTML = `
+            <div id="dispute-modal" class="modal">
+                <div class="modal-content">
+                    <span class="close-modal" onclick="closeModal('dispute-modal')">&times;</span>
+                    <h3>提交物品完好度争议</h3>
+                    <form id="dispute-form" onsubmit="return submitDispute(event)">
+                        <div class="form-group">
+                            <label for="dispute-order">订单编号</label>
+                            <input type="text" id="dispute-order" placeholder="例如: T-12345" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="dispute-type">争议类型</label>
+                            <select id="dispute-type" required>
+                                <option value="">请选择争议类型</option>
+                                <option value="condition">完好度与描述不符</option>
+                                <option value="function">功能故障/缺陷</option>
+                                <option value="parts">部件缺失</option>
+                                <option value="authenticity">真伪问题</option>
+                                <option value="other">其他问题</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="dispute-description">问题描述</label>
+                            <textarea id="dispute-description" rows="5" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="dispute-evidence">上传证据 (图片/视频)</label>
+                            <input type="file" id="dispute-evidence" multiple>
+                            <small>最多上传5个文件，每个文件不超过10MB</small>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn">提交争议</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            `;
+            
+            // 添加模态框到页面
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+            
+            // 获取模态框元素
+            const modal = document.getElementById('dispute-modal');
+            
+            // 显示模态框
+            modal.style.display = 'block';
+        }
+        
+        function submitDispute(event) {
+            event.preventDefault();
+            alert('争议已成功提交！专员将在24小时内联系您，请保持通讯畅通。');
+            closeModal('dispute-modal');
+            document.getElementById('dispute-modal').remove();
+            return false;
+        }
+        
+        // 维修指南交互
+        function setupRepairGuides() {
+            const repairCategories = document.querySelectorAll('.repair-category');
+            repairCategories.forEach(category => {
+                category.addEventListener('click', function() {
+                    showRepairGuide(this.getAttribute('data-category'));
+                });
+            });
+        }
+        
+        function showRepairGuide(category) {
+            // 移除所有类别的active类
+            const repairCategories = document.querySelectorAll('.repair-category');
+            repairCategories.forEach(cat => cat.classList.remove('active'));
+            
+            // 为当前点击的类别添加active类
+            const activeCategory = document.querySelector(`.repair-category[data-category="${category}"]`);
+            if (activeCategory) {
+                activeCategory.classList.add('active');
+            }
+            
+            // 隐藏所有指南
+            const guides = document.querySelectorAll('.repair-guide');
+            guides.forEach(guide => guide.style.display = 'none');
+            
+            // 隐藏占位符
+            const placeholder = document.querySelector('.repair-placeholder');
+            if (placeholder) placeholder.style.display = 'none';
+            
+            // 显示对应类别的指南
+            const guide = document.getElementById(`${category}-guide`);
+            if (guide) guide.style.display = 'block';
+        }
+        
+        function downloadRepairGuide() {
+            alert('完整维修手册PDF文件将在3秒后开始下载...');
+        }
+        
+        // 积分商城功能
+        function filterRewards(category) {
+            // 获取所有积分商品卡片
+            var rewardCards = document.querySelectorAll('.reward-card');
+            
+            // 获取所有分类按钮
+            var categoryButtons = document.querySelectorAll('.category-btn');
+            
+            // 移除所有按钮的active类
+            for (var i = 0; i < categoryButtons.length; i++) {
+                categoryButtons[i].classList.remove('active');
+            }
+            
+            // 给当前选中的按钮添加active类
+            document.querySelector(`.category-btn[onclick="filterRewards('${category}')"]`).classList.add('active');
+            
+            // 显示或隐藏商品卡片
+            for (var i = 0; i < rewardCards.length; i++) {
+                if (category === 'all' || rewardCards[i].getAttribute('data-category') === category) {
+                    rewardCards[i].style.display = 'block';
+                } else {
+                    rewardCards[i].style.display = 'none';
+                }
+            }
+        }
+        
+        function exchangeReward(rewardId) {
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            
+            if (!isLoggedIn) {
+                alert('请先登录以兑换积分奖励！');
+                showLoginModal();
+                return;
+            }
+            
+            // 模拟兑换流程
+            if (confirm('确定要兑换此商品吗？将扣除相应积分。')) {
+                alert('兑换成功！请到相应地点凭兑换码领取商品。');
+            }
+        }
+        
+        function showPointsHistoryModal() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            
+            if (!isLoggedIn) {
+                alert('请先登录以查看积分记录！');
+                showLoginModal();
+                return;
+            }
+            
+            showModal('points-history-modal');
+        }
+        
+        function filterPointsHistory() {
+            // 实现积分历史记录筛选逻辑
+            alert('正在筛选积分记录...');
+        }
+        
+        // 地图交接点功能
+        function showMapModal() {
+            showModal('map-modal');
+        }
+        
+        function changeCampus() {
+            const campus = document.getElementById('map-campus').value;
+            alert(`切换到${getCampusName(campus)}地图`);
+            // 这里应该更新地图和交接点列表
+        }
+        
+        function filterMapPoints(filter) {
+            // 获取所有筛选按钮
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            
+            // 移除所有按钮的active类
+            filterBtns.forEach(btn => btn.classList.remove('active'));
+            
+            // 给当前选中的按钮添加active类
+            event.target.classList.add('active');
+            
+            // 实现交接点筛选逻辑
+            alert(`筛选${getFilterName(filter)}交接点`);
+        }
+        
+        function getFilterName(filter) {
+            switch (filter) {
+                case 'all': return '全部';
+                case 'available': return '可用';
+                case 'busy': return '繁忙';
+                default: return filter;
+            }
+        }
+        
+        function reserveHandoverPoint(pointId) {
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            
+            if (!isLoggedIn) {
+                alert('请先登录以预约交接点！');
+                showLoginModal();
+                return;
+            }
+            
+            // 更新预约信息
+            document.getElementById('reservation-point-name').textContent = getPointName(pointId);
+            document.getElementById('reservation-point-location').textContent = getPointLocation(pointId);
+            document.getElementById('reservation-point-hours').textContent = getPointHours(pointId);
+            
+            // 显示预约模态框
+            showModal('reservation-modal');
+        }
+        
+        function getPointName(pointId) {
+            switch (pointId) {
+                case 'shipai-gate': return '石牌正门';
+                case 'shipai-library': return '石牌图书馆';
+                case 'shipai-dorm': return '石牌宿舍区';
+                default: return '未知交接点';
+            }
+        }
+        
+        function getPointLocation(pointId) {
+            switch (pointId) {
+                case 'shipai-gate': return '石牌校区正门保安亭旁';
+                case 'shipai-library': return '图书馆一楼大厅服务台';
+                case 'shipai-dorm': return '学生宿舍A区公共休息室';
+                default: return '未知位置';
+            }
+        }
+        
+        function getPointHours(pointId) {
+            switch (pointId) {
+                case 'shipai-gate': return '08:00-22:00';
+                case 'shipai-library': return '09:00-21:00';
+                case 'shipai-dorm': return '08:00-22:30';
+                default: return '未知时间';
+            }
+        }
+        
+        function confirmReservation(event) {
+            event.preventDefault();
+            
+            // 获取预约信息
+            const pointName = document.getElementById('reservation-point-name').textContent;
+            const date = document.getElementById('reservation-date').value;
+            const time = document.getElementById('reservation-time').value;
+            
+            if (!date || !time) {
+                alert('请选择预约日期和时间！');
+                return false;
+            }
+            
+            // 模拟预约成功
+            alert(`已成功预约${pointName}，时间：${date} ${time}\n预约码：SCNU-${Math.floor(Math.random() * 1000000).toString().padStart(6, '0')}\n请按时前往交接点，并出示预约码。`);
+            
+            closeModal('reservation-modal');
+            return false;
+        }
+        
+        // 物品发布相关函数
+        function triggerImageUpload() {
+            document.getElementById('item-images').click();
+        }
+        
+        function previewImages(input) {
+            const previewContainer = document.getElementById('image-preview-container');
+            previewContainer.innerHTML = '';
+            
+            if (input.files && input.files.length > 0) {
+                for (let i = 0; i < Math.min(input.files.length, 3); i++) {
+                    const reader = new FileReader();
+                    const previewDiv = document.createElement('div');
+                    previewDiv.className = 'image-preview';
+                    
+                    reader.onload = function(e) {
+                        previewDiv.innerHTML = `
+                            <img src="${e.target.result}">
+                            <button type="button" class="remove-image" onclick="removePreviewImage(this)">×</button>
+                        `;
+                    };
+                    
+                    reader.readAsDataURL(input.files[i]);
+                    previewContainer.appendChild(previewDiv);
+                }
+                
+                // 模拟AI分析
+                simulateAIAnalysis();
+            }
+        }
+        
+        function removePreviewImage(button) {
+            button.parentElement.remove();
+        }
+        
+        function simulateAIAnalysis() {
+            // 显示AI分析结果区域
+            document.getElementById('ai-results').style.display = 'block';
+            document.querySelector('.detection-placeholder').style.display = 'none';
+            
+            // 模拟AI分析结果
+            setTimeout(() => {
+                document.getElementById('ai-category').textContent = '教材书籍 (95% 置信度)';
+                document.getElementById('ai-condition').textContent = '8.5/10 - 非常好';
+                document.getElementById('ai-description').textContent = '大学英语四级教材，封面完好，内页干净无笔记，仅有少量使用痕迹，整体保存良好。';
+                document.getElementById('ai-tags').textContent = '教材, 英语, 四级, CET4, 大学英语';
+            }, 1500);
+        }
+        
+        function useAIDescription() {
+            const aiDescription = document.getElementById('ai-description').textContent;
+            document.getElementById('item-description').value = aiDescription;
+        }
+        
+        function useAITags() {
+            const aiTags = document.getElementById('ai-tags').textContent;
+            document.getElementById('item-tags').value =aiTags;
+        }
+        
+        function publishItem(event) {
+            event.preventDefault();
+            
+            // 获取表单数据
+            const name = document.getElementById('item-name').value;
+            const category = document.getElementById('item-category').value;
+            const condition = document.getElementById('item-condition').value;
+            const campus = document.getElementById('item-campus').value;
+            const price = document.getElementById('item-price').value;
+            const description = document.getElementById('item-description').value;
+            
+            if (!name || !category || !condition || !campus || !description) {
+                alert('请填写所有必填字段！');
+                return false;
+            }
+            
+            // 检查是否上传了照片
+            const imagePreviewElements = document.querySelectorAll('.image-preview');
+            if (imagePreviewElements.length === 0) {
+                alert('请至少上传一张物品照片！');
+                return false;
+            }
+            
+            // 模拟发布成功
+            alert('物品发布成功！进入审核流程，通常1-2小时内完成审核。');
+            
+            closeModal('publish-item-modal');
+            return false;
+        }
+        
+        function saveAsDraft() {
+            alert('已保存为草稿，您可以在"我的物品"中查看并继续编辑。');
+            closeModal('publish-item-modal');
+        }
+        
+        // 帖子交互
+        function likePost(postId) {
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            
+            if (!isLoggedIn) {
+                alert('请先登录以点赞帖子！');
+                showLoginModal();
+                return;
+            }
+            
+            alert(`已点赞ID为${postId}的帖子`);
+        }
+        
+        function showComments(postId) {
+            alert(`正在加载ID为${postId}的帖子评论`);
+        }
+        
+        function sharePost(postId) {
+            alert(`分享ID为${postId}的帖子到：微信、QQ、微博`);
+        }
+        
+        function pinnedPost(postId) {
+            alert(`已将ID为${postId}的帖子置顶`);
+        }
+        
+        // 管理系统功能
+        function viewItem(itemId) {
+            alert(`查看ID为${itemId}的物品详情`);
+        }
+        
+        function reviewItem(itemId) {
+            alert(`审核ID为${itemId}的物品`);
+        }
+        
+        function viewUser(userId) {
+            alert(`查看ID为${userId}的用户详情`);
+        }
+        
+        function editUser(userId) {
+            alert(`编辑ID为${userId}的用户信息`);
+        }
+        
+        function viewTransaction(transactionId) {
+            alert(`查看交易${transactionId}的详情`);
+        }
+        
+        function processTransaction(transactionId) {
+            alert(`处理交易${transactionId}`);
+        }
+        
+        // 用户中心功能
+        function viewMyItem(itemId) {
+            alert(`查看我的物品ID为${itemId}的详情`);
+        }
+        
+        function editMyItem(itemId) {
+            alert(`编辑我的物品ID为${itemId}`);
+        }
+        
+        function removeMyItem(itemId) {
+            if (confirm(`确定要下架ID为${itemId}的物品吗？`)) {
+                alert(`已成功下架ID为${itemId}的物品`);
+            }
+        }
+        
+        function viewMyTransaction(transactionId) {
+            alert(`查看我的交易${transactionId}的详情`);
+        }
+        
+        function viewFavoriteItem(itemId) {
+            alert(`查看收藏的物品ID为${itemId}的详情`);
+        }
+        
+        function purchaseItem(itemId) {
+            alert(`开始购买ID为${itemId}的物品`);
+        }
+        
+        function removeFavorite(itemId) {
+            if (confirm(`确定要取消收藏ID为${itemId}的物品吗？`)) {
+                alert(`已取消收藏ID为${itemId}的物品`);
+            }
+        }
+
+        // 全局搜索功能
+        function handleGlobalSearch() {
+            const searchInput = document.getElementById('global-search').value;
+            
+            if (!searchInput.trim()) {
+                alert('请输入搜索关键词');
+                return;
+            }
+            
+            alert(`正在搜索: ${searchInput}`);
+            // 这里应该实现搜索逻辑，跳转到搜索结果页面等
+        }
+        
+        // 示例数据 - 在实际应用中，这些数据会从服务器获取
+        const sampleItems = [
+            {
+                id: 1,
+                name: '高等数学教材(第七版)',
+                category: 'books',
+                condition: 9,
+                description: '同济大学高等数学第七版，只翻阅过几次，几乎全新。',
+                imageUrl: 'images/高数教材.jpg',
+                owner: '李同学',
+                campus: 'shipai',
+                date: '2025-03-01',
+                views: 85,
+                likes: 12,
+                matchRate: 95
+            },
+            {
+                id: 2,
+                name: '机械键盘',
+                category: 'electronics',
+                condition: 8,
+                description: '樱桃轴机械键盘，手感极佳，无缺陷。',
+                imageUrl: 'images/机械键盘.jpg',
+                owner: '王同学',
+                campus: 'nanhai',
+                date: '2025-02-28',
+                views: 67,
+                likes: 8,
+                matchRate: 82
+            },
+            {
+                id: 3,
+                name: '篮球',
+                category: 'sports',
+                condition: 7,
+                description: '耐克篮球，使用约三个月，弹性良好。',
+                imageUrl: 'https://ts1.tc.mm.bing.net/th/id/R-C.bb3b9043847015c9831b79094848b85c?rik=7MoYmSp5BLIPug&riu=http%3a%2f%2fwww.welmaxing.com%2fwp-content%2fuploads%2f2020%2f09%2f1nnm.png&ehk=pTGQYeE8u0jIZWKksbNIaRL3%2bU2DBPiHRFisdVkCZ6U%3d&risl=&pid=ImgRaw&r=0',
+                owner: '张同学',
+                campus: 'guangzhou',
+                date: '2025-03-02',
+                views: 42,
+                likes: 5,
+                matchRate: 75
+            },
+            {
+                id: 4,
+                name: '线性代数笔记',
+                category: 'books',
+                condition: 10,
+                description: '详尽的线性代数笔记，包含所有重点和经典例题解析。',
+                imageUrl: 'images/线代笔记.jpg',
+                owner: '赵同学',
+                campus: 'shipai',
+                date: '2025-03-03',
+                views: 120,
+                likes: 18,
+                matchRate: 90
+            },
+            {
+                id: 5,
+                name: '宿舍台灯',
+                category: 'daily',
+                condition: 8,
+                description: '可调节亮度的LED台灯，带USB充电口。',
+                imageUrl: 'images/宿舍台灯.jpg',
+                owner: '孙同学',
+                campus: 'nanhai',
+                date: '2025-02-25',
+                views: 56,
+                likes: 7,
+                matchRate: 68
+            },
+            {
+                id: 6,
+                name: '水彩笔套装',
+                category: 'stationery',
+                condition: 9,
+                description: '48色水彩笔套装，仅使用过几次，状态良好。',
+                imageUrl: 'images/水彩笔套装.jpg',
+                owner: '钱同学',
+                campus: 'guangzhou',
+                date: '2025-03-04',
+                views: 38,
+                likes: 4,
+                matchRate: 85
+            }
+        ];
+
+        // 显示物品列表
+        function displayItems(items) {
+            const container = document.getElementById('items-container');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            
+            if (items.length === 0) {
+                container.innerHTML = '<p class="no-results">没有找到符合条件的物品</p>';
+                return;
+            }
+            
+            items.forEach(item => {
+                const itemCard = document.createElement('div');
+                itemCard.className = 'item-card';
+                itemCard.dataset.itemId = item.id;
+                
+                itemCard.innerHTML = `
+                    <div class="item-image">
+                        <img src="${item.imageUrl}" alt="${item.name}">
+                        <div class="item-condition">${item.condition}/10</div>
+                    </div>
+                    <div class="item-info">
+                        <h3>${item.name}</h3>
+                        <div class="item-category">${getCategoryName(item.category)}</div>
+                        <p>${item.description.length > 60 ? item.description.substring(0, 60) + '...' : item.description}</p>
+                        <div class="item-meta">
+                            <div>${getCampusName(item.campus)}</div>
+                            <div>匹配度: ${item.matchRate}%</div>
+                        </div>
+                    </div>
+                `;
+                
+                // 添加点击事件，显示物品详情
+                itemCard.addEventListener('click', function() {
+                    showItemDetails(item);
+                });
+                
+                container.appendChild(itemCard);
+            });
+        }
+
+        // 设置分页
+        function setupPagination(items, itemsPerPage = 6) {
+            const paginationContainer = document.getElementById('pagination');
+            if (!paginationContainer) return;
+            
+            const pageCount = Math.ceil(items.length / itemsPerPage);
+            paginationContainer.innerHTML = '';
+            
+            if (pageCount <= 1) return;
+            
+            for (let i = 1; i <= pageCount; i++) {
+                const pageBtn = document.createElement('button');
+                pageBtn.className = 'pagination-btn' + (i === 1 ? ' active' : '');
+                pageBtn.textContent = i;
+                
+                pageBtn.addEventListener('click', function() {
+                    document.querySelectorAll('.pagination-btn').forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    
+                    const start = (i - 1) * itemsPerPage;
+                    const end = start + itemsPerPage;
+                    const paginatedItems = items.slice(start, end);
+                    displayItems(paginatedItems);
+                });
+                
+                paginationContainer.appendChild(pageBtn);
+            }
+            
+            // 初始显示第一页
+            displayItems(items.slice(0, itemsPerPage));
+        }
+
+        // 设置过滤器事件
+        function setupFilters() {
+            const searchBtn = document.getElementById('search-btn');
+            const searchInput = document.getElementById('item-search');
+            const categoryFilter = document.getElementById('category-filter');
+            const conditionFilter = document.getElementById('condition-filter');
+            const campusFilter = document.getElementById('campus-filter');
+            const sortBy = document.getElementById('sort-by');
+            
+            if (!searchBtn || !searchInput || !categoryFilter || !conditionFilter || !campusFilter || !sortBy) return;
+            
+            // 搜索按钮点击事件
+            searchBtn.addEventListener('click', applyFilters);
+            
+            // 输入框回车事件
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    applyFilters();
+                }
+            });
+            
+            // 其他过滤器改变事件
+            categoryFilter.addEventListener('change', applyFilters);
+            conditionFilter.addEventListener('change', applyFilters);
+            campusFilter.addEventListener('change', applyFilters);
+            sortBy.addEventListener('change', applyFilters);
+        }
+
+        // 应用过滤器
+        function applyFilters() {
+            const searchValue = document.getElementById('item-search').value.toLowerCase();
+            const categoryValue = document.getElementById('category-filter').value;
+            const conditionValue = document.getElementById('condition-filter').value;
+            const campusValue = document.getElementById('campus-filter').value;
+            const sortByValue = document.getElementById('sort-by').value;
+            
+            // 过滤物品
+            let filteredItems = sampleItems.filter(item => {
+                const matchesSearch = !searchValue || 
+                                item.name.toLowerCase().includes(searchValue) || 
+                                getCategoryName(item.category).toLowerCase().includes(searchValue) || 
+                                item.description.toLowerCase().includes(searchValue);
+                
+                const matchesCategory = !categoryValue || item.category === categoryValue;
+                const matchesCondition = !conditionValue || item.condition >= parseInt(conditionValue);
+                const matchesCampus = !campusValue || item.campus === campusValue;
+                
+                return matchesSearch && matchesCategory && matchesCondition && matchesCampus;
+            });
+            
+            // 排序物品
+            switch (sortByValue) {
+                case 'newest':
+                    filteredItems.sort((a, b) => new Date(b.date) - new Date(a.date));
+                    break;
+                case 'popular':
+                    filteredItems.sort((a, b) => b.views - a.views);
+                    break;
+                case 'condition':
+                    filteredItems.sort((a, b) => b.condition - a.condition);
+                    break;
+                case 'match':
+                    filteredItems.sort((a, b) => b.matchRate - a.matchRate);
+                    break;
+            }
+            
+            // 更新显示
+            displayItems(filteredItems);
+            setupPagination(filteredItems);
+        }
+
+        // 获取类别名称
+        function getCategoryName(categoryCode) {
+            const categories = {
+                'books': '教材书籍',
+                'electronics': '电子设备',
+                'stationery': '文具用品',
+                'daily': '日常用品',
+                'sports': '体育用品',
+                'others': '其他物品'
+            };
+            
+            return categories[categoryCode] || '未分类';
+        }
+
+        // 获取校区名称
+        function getCampusName(campusCode) {
+            const campuses = {
+                'shipai': '石牌校区',
+                'nanhai': '南海校区',
+                'guangzhou': '大学城校区'
+            };
+            
+            return campuses[campusCode] || '未知校区';
+        }
+
+        // 设置模态框
+        function setupModal() {
+            const modal = document.getElementById('item-modal');
+            if (!modal) return;
+            
+            const closeBtn = document.querySelector('.close-modal');
+            if (closeBtn) {
+                closeBtn.addEventListener('click', function() {
+                    modal.style.display = 'none';
+                });
+            }
+        }
+
+        // 显示物品详情
+        function showItemDetails(item) {
+            const modal = document.getElementById('item-modal');
+            const detailsContainer = document.getElementById('item-details');
+            
+            if (!modal || !detailsContainer) return;
+            
+            detailsContainer.innerHTML = `
+                <div class="item-detail-container">
+                    <div class="item-detail-image">
+                        <img src="${item.imageUrl}" alt="${item.name}">
+                    </div>
+                    <div class="item-detail-info">
+                        <h2>${item.name}</h2>
+                        <p class="item-category">${getCategoryName(item.category)}</p>
+                        <div class="item-condition-detail">
+                            <strong>完好程度:</strong> ${item.condition}/10
+                        </div>
+                        <div class="item-description">
+                            <strong>描述:</strong>
+                            <p>${item.description}</p>
+                        </div>
+                        <div class="item-owner">
+                            <strong>发布者:</strong> ${item.owner}
+                        </div>
+                        <div class="item-campus">
+                            <strong>所在校区:</strong> ${getCampusName(item.campus)}
+                        </div>
+                        <div class="item-date">
+                            <strong>发布日期:</strong> ${item.date}
+                        </div>
+                        <div class="item-stats">
+                            <div><strong>浏览量:</strong> ${item.views}</div>
+                            <div><strong>收藏数:</strong> ${item.likes}</div>
+                            <div><strong>匹配度:</strong> ${item.matchRate}%</div>
+                        </div>
+                        <div class="item-detail-actions">
+                            <button class="btn" id="btn-add-to-blind-box" onclick="addToBlindBox(${item.id})">加入盲盒</button>
+                            <button class="btn" id="btn-contact-owner" onclick="contactOwner('${item.owner}')">联系发布者</button>
+                            <button class="btn" style="background-color: transparent; color: var(--scnu-dark-blue); border: 1px solid var(--scnu-dark-blue);" id="btn-add-to-favorites" onclick="addToFavorites(${item.id})">收藏物品</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            modal.style.display = 'block';
+        }
+        
+        function addToBlindBox(itemId) {
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            
+            if (!isLoggedIn) {
+                alert('请先登录以使用盲盒功能！');
+                closeModal('item-modal');
+                showLoginModal();
+                return;
+            }
+            
+            alert(`已将ID为${itemId}的物品加入盲盒匹配池！系统将为您寻找最佳匹配。`);
+        }
+        
+        function contactOwner(ownerName) {
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            
+            if (!isLoggedIn) {
+                alert('请先登录以联系物品发布者！');
+                closeModal('item-modal');
+                showLoginModal();
+                return;
+            }
+            
+            alert(`正在连接${ownerName}的聊天窗口...`);
+        }
+        
+        function addToFavorites(itemId) {
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            
+            if (!isLoggedIn) {
+                alert('请先登录以收藏物品！');
+                closeModal('item-modal');
+                showLoginModal();
+                return;
+            }
+            
+            const favoriteBtn = document.getElementById('btn-add-to-favorites');
+            favoriteBtn.textContent = '已收藏';
+            favoriteBtn.disabled = true;
+            
+            alert(`已将ID为${itemId}的物品添加到收藏夹！`);
+        }
+    </script>
+</body>
+</html>            
